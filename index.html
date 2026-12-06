@@ -358,7 +358,7 @@
     <script src="qr-local.js?v=20261122a"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module" src="app.js?v=20261122a"></script>
-    <script src="Build/WebGL.loader.js" defer></script>
+    <script src="Build/Built.loader.js" defer></script>
     <script>
         const gameSection = document.querySelector("#thread");
         const loadingText = document.querySelector("#loading-text");
@@ -369,9 +369,9 @@
             unityStarted = true;
 
             createUnityInstance(document.querySelector("#unity-canvas"), {
-                dataUrl: "Build/WebGL.data.br",
-                frameworkUrl: "Build/WebGL.framework.js.br",
-                codeUrl: "Build/WebGL.wasm.br",
+                dataUrl: "Build/Built.data.br",
+                frameworkUrl: "Build/Built.framework.js.br",
+                codeUrl: "Build/Built.wasm.br",
                 streamingAssetsUrl: "StreamingAssets",
                 fullscreenElementID: "game-wrapper",
                 companyName: "DefaultCompany",
