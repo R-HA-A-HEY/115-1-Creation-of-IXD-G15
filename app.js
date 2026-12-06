@@ -1,9 +1,18 @@
 'use strict';
-import { Setup, score } from './system.js?v=20261122a';
+// import { Setup, score } from './system.js?v=20261122a';
 import { saveScore, loadLeaderboard } from './db.js?v=20261122a'
 const $ = id => document.getElementById(id);
 let nickname = '不要醬紙', replyCount = 0, selectedSticker = null, liked = false;
 // const entries = [];
+// window.onUnityState = function (score, time) {
+//   document.querySelector("#gameScore").textContent = score;
+//   document.querySelector("#gameCountdown").textContent = Math.ceil(time);
+// };
+
+window.onUnityGameEnd = function (score) {
+  completeGame(score);
+  // 這裡可以接你現有的結算流程，例如顯示結果頁、上傳排行榜
+};
 function toast(s) {
   $('toast').textContent = s;
   $('toast').classList.add('show');
@@ -11,7 +20,7 @@ function toast(s) {
   window._toast = setTimeout(() => $('toast').classList.remove('show'), 2100);
 };
 async function page(id) {
-  if (id !== 'thread') stopGameTimer();
+  // if (id !== 'thread') stopGameTimer();
   document.querySelector('.site').classList.remove('game-page-settled');
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
   closeMenu();
@@ -96,9 +105,9 @@ $('sendReply').onclick = sendReply;
 $('replyText').addEventListener('keydown', e => {
   if (e.key === 'Enter') sendReply();
 });
-function completeGame() {
-  if (!gameTimerRunning) return;
-  stopGameTimer();
+function completeGame(score) {
+  // if (!gameTimerRunning) return;
+  // stopGameTimer();
   $('score').textContent = String(Math.floor(score)) + '分';
   // entries.push({ name: nickname, score: Math.floor(score) });
   try { localStorage.setItem('sujieCompletedChallenge', JSON.stringify({ name: nickname, score: Math.floor(score), completedAt: new Date().toISOString(), code: 'SJ-' + Date.now().toString(36).toUpperCase() })) } catch (e) { console.warn('遊玩紀錄無法儲存', e) }
@@ -108,28 +117,28 @@ function completeGame() {
   page('result');
 }
 $('finishBtn').onclick = () => { if (replyCount >= 3) completeGame() };
-let gameTimerRunning = false, gameTimerFrame = 0, gameTimerEnd = 0;
-function stopGameTimer() { gameTimerRunning = false; if (gameTimerFrame) cancelAnimationFrame(gameTimerFrame); gameTimerFrame = 0 }
-function startGameTimer() {
-  stopGameTimer();
-  gameTimerRunning = true;
-  gameTimerEnd = performance.now() + 30000;
-  $('gameCountdown').textContent = '30';
-  Setup();
-  const tick = () => {
-    if (!gameTimerRunning) return;
-    const remaining = Math.max(0, Math.ceil((gameTimerEnd - performance.now()) / 1000));
-    $('gameCountdown').textContent = String(remaining);
-    $('gameScore').textContent = String(Math.floor(score));
-    if (remaining === 0) {
-      completeGame();
-      return;
-    }
-    gameTimerFrame = requestAnimationFrame(tick);
-  };
-  gameTimerFrame = requestAnimationFrame(tick);
+// let gameTimerRunning = false, gameTimerFrame = 0, gameTimerEnd = 0;
+// function stopGameTimer() { gameTimerRunning = false; if (gameTimerFrame) cancelAnimationFrame(gameTimerFrame); gameTimerFrame = 0 }
+// function startGameTimer() {
+  // stopGameTimer();
+  // gameTimerRunning = true;
+  // gameTimerEnd = performance.now() + 30000;
+  // $('gameCountdown').textContent = '30';
+  // Setup();
+  // const tick = () => {
+  //   if (!gameTimerRunning) return;
+  //   const remaining = Math.max(0, Math.ceil((gameTimerEnd - performance.now()) / 1000));
+  //   // $('gameCountdown').textContent = String(remaining);
+  //   // $('gameScore').textContent = String(Math.floor(score));
+  //   if (remaining === 0) {
+  //     completeGame();
+  //     return;
+  //   }
+  //   gameTimerFrame = requestAnimationFrame(tick);
+  // };
+  // gameTimerFrame = requestAnimationFrame(tick);
 
-}
+// }
 
 async function renderRanking() {
   const box = $('rankBox'); box.replaceChildren();
@@ -169,7 +178,7 @@ let tissuePileTransitioning = false;
 function runTissuePileTransition(button) {
   if (tissuePileTransitioning) return;
   tissuePileTransitioning = true;
-  stopGameTimer();
+  // stopGameTimer();
   button.classList.add('is-pressed');
   const site = document.querySelector('.site');
   const rect = site.getBoundingClientRect();
@@ -249,7 +258,7 @@ function runTissuePileTransition(button) {
     site.classList.add('game-page-settled');
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'thread'));
     closeMenu();
-    startGameTimer();
+    // startGameTimer();
     Promise.all(exits.map(a => a.finished.catch(() => { }))).then(() => {
       [...animations, ...exits].forEach(a => a.cancel());
       layer.remove();

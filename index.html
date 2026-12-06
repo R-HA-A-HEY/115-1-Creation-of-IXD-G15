@@ -177,6 +177,19 @@
                 font-size: 64px
             }
         }
+        #game-wrapper {
+            --max-h: calc(100dvh - 82px);                      /* 遊戲最高可以占多高：視窗高度扣掉上方狀態列與標題列(30+52px) */
+            width: min(100%, calc(var(--max-h) * 961 / 1656)); /* 寬度：不超過視窗，也不超過高度換算出的寬度 */
+            aspect-ratio: 961 / 1656;                          /* 固定寬高比，高度會自動算出來 */
+            margin: 0 auto;                                    /* 水平置中 */
+            position: relative;
+        }
+        #loading-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 12px; text-align: center; color: #2048fa; font-size: 14px; pointer-events: none; }
+        #unity-canvas { width: 100%; height: 100%; display: block; }
+
+        /* 全螢幕時：維持比例並置中，不要被拉伸 */
+        #game-wrapper:fullscreen { display: flex; justify-content: center; align-items: center; background: #000; }
+        #game-wrapper:fullscreen #unity-canvas { width: auto; height: 100%; aspect-ratio: 961 / 1656; }
     </style>
 </head>
 
@@ -233,12 +246,14 @@
                 <div class="game-backdrop" aria-hidden="true"><img class="gb gb1" src="sujie/紙球.png" alt=""><img
                         class="gb gb2" src="sujie/紙球.png" alt=""><img class="gb gb3" src="sujie/紙球.png" alt=""><img
                         class="gb gb4" src="sujie/紙球.png" alt=""><img class="gb gb5" src="sujie/紙球.png" alt=""></div>
-                <div class="game-board">
-                    <div class="game-hud"><span>TIME : <span id="gameCountdown"
+                 <div class="game-board">
+                    <!-- <div class="game-hud"><span>TIME : <span id="gameCountdown"
                                 aria-live="off">30</span><small>秒</small></span><strong><span id="gameScore">0</span><small>分</small></strong>
+                    </div> -->
+                    <div id="game-wrapper">
+                        <canvas id="unity-canvas" tabindex="-1"></canvas>
+                        <p id="loading-text"></p>
                     </div>
-                    <canvas id="gameCanvas" width="360" height="600"></canvas>
-                </div>
                 <div class="thread-legacy" hidden><img class="thread-bg bg1" src="sujie/舒潔總-05.png" alt=""><img
                         class="thread-bg bg2" src="sujie/舒潔總-05.png" alt="">
                     <div class="post">
@@ -266,6 +281,7 @@
                         <div class="thread-footer"><span id="replyProgress">完成 0 / 3 次回覆</span><button id="finishBtn"
                                 disabled>完成挑戰</button></div>
                     </div>
+                </div>
                 </div>
             </section>
             <section class="page ranking" id="ranking">
@@ -342,5 +358,46 @@
     <script src="qr-local.js?v=20261122a"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module" src="app.js?v=20261122a"></script>
+    <script src="Build/Built.loader.js" defer></script>
+    <script>
+        const gameSection = document.querySelector("#thread");
+        const loadingText = document.querySelector("#loading-text");
+        let unityStarted = false;
+
+        function startUnity() {
+            if (unityStarted) return;
+            unityStarted = true;
+
+            createUnityInstance(document.querySelector("#unity-canvas"), {
+                dataUrl: "Build/Built.data.br",
+                frameworkUrl: "Build/Built.framework.js.br",
+                codeUrl: "Build/Built.wasm.br",
+                streamingAssetsUrl: "StreamingAssets",
+                fullscreenElementID: "game-wrapper",
+                companyName: "DefaultCompany",
+                productName: "115-1 Creation of IXD",
+                productVersion: "0.1.0"
+            }, (progress) => {
+                if (loadingText) {
+                    loadingText.textContent = progress < 1 ? "載入中… " + Math.round(progress * 100) + "%" : "";
+                }
+            }).then((unityInstance) => {
+                window.unityInstance = unityInstance;
+                const fsBtn = document.querySelector("#fullscreen-btn");
+                if (fsBtn) fsBtn.onclick = () => unityInstance.SetFullscreen(1);
+            }).catch((message) => {
+                unityStarted = false;
+                console.error(message);
+                if (loadingText) loadingText.textContent = "遊戲載入失敗：" + message;
+            });
+        }
+
+        // 等「遊戲頁面」真的顯示出來才啟動 Unity（隱藏的頁面畫布大小是 0）
+        new MutationObserver(() => {
+            if (gameSection.classList.contains("active")) startUnity();
+        }).observe(gameSection, { attributes: true, attributeFilter: ["class"] });
+
+        if (gameSection.classList.contains("active")) startUnity();
+    </script>
 </body>
 </html>
