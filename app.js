@@ -27,6 +27,7 @@ async function page(id) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (id === 'ranking') await renderRanking();
   if (id === 'exchange') renderExchangeRecord();
+  if (id === 'result') { renderExchangeRecord(); renderResultQr(); }
 };
 function closeMenu() {
   $('menu').classList.remove('open');
@@ -143,7 +144,7 @@ $('finishBtn').onclick = () => { if (replyCount >= 3) completeGame() };
 async function renderRanking() {
   const box = $('rankBox'); box.replaceChildren();
   const data = await loadLeaderboard(5);
-  if (!data.length) {
+  if (!data || !data.length) {
     const p = document.createElement('p');
     p.className = 'empty-rank';
     p.innerHTML = '目前尚無挑戰紀錄<br>完成挑戰後會顯示在這裡';
@@ -383,6 +384,16 @@ function renderExchangeRecord() {
   };
   if (!valid) { showUnplayed(); return; }
   try {
+    const img = makeChallengeQrImage(record);
+    target.replaceChildren(img);
+    const resultTarget = document.querySelector('#result .result-copy .qr');
+    if (resultTarget) setResultQrSource(img.src);
+    row.classList.add('has-record'); box.hidden = false; empty.hidden = true;
+    if (challengeButton) challengeButton.textContent = '再次挑戰';
+  } catch (e) { console.error('QR 產生失敗', e); showUnplayed() }
+}
+
+function makeChallengeQr(record) {
     const payload = JSON.stringify({ type: 'sujie-challenge', code: record.code, name: record.name, score: record.score, completedAt: record.completedAt });
     const qr = new window.SujieQRCode(-1, 0); qr.addData(payload); qr.make();
     const n = qr.getModuleCount(), quiet = 4, svgNS = 'http://www.w3.org/2000/svg';
@@ -392,8 +403,43 @@ function renderExchangeRecord() {
       const r = document.createElementNS(svgNS, 'rect'); r.setAttribute('x', x + quiet); r.setAttribute('y', y + quiet);
       r.setAttribute('width', 1); r.setAttribute('height', 1); r.setAttribute('fill', '#000'); svg.append(r);
     }
-    target.replaceChildren(svg);
-    row.classList.add('has-record'); box.hidden = false; empty.hidden = true;
-    if (challengeButton) challengeButton.textContent = '再次挑戰';
-  } catch (e) { console.error('QR 產生失敗', e); showUnplayed() }
+    return svg;
+}
+let cachedQrPayload = '', cachedQrSrc = '';
+function makeChallengeQrImage(record) {
+  const key = JSON.stringify(record);
+  if (key !== cachedQrPayload || !cachedQrSrc) {
+    const svg = makeChallengeQr(record);
+    const size = Number(svg.getAttribute('viewBox').split(' ')[2]);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size * 8;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#000';
+    svg.querySelectorAll('rect[fill="#000"]').forEach(r => ctx.fillRect(Number(r.getAttribute('x')) * 8, Number(r.getAttribute('y')) * 8, 8, 8));
+    cachedQrSrc = canvas.toDataURL('image/png');
+    cachedQrPayload = key;
+  }
+  const img = document.createElement('img');
+  img.alt = '挑戰完成紀錄 QR Code';
+  img.src = cachedQrSrc;
+  return img;
+}
+function setResultQrSource(src) {
+  const target = $('qr');
+  if (!target) return;
+  let img = $('resultQrImage');
+  if (!img) { img = document.createElement('img'); img.id = 'resultQrImage'; img.alt = '兌換 QR Code'; }
+  target.replaceChildren(img);
+  img.src = src; img.hidden = false;
+}
+function renderResultQr() {
+  const target = $('qr');
+  if (!target) return;
+  try {
+    const record = JSON.parse(localStorage.getItem('sujieCompletedChallenge'));
+    if (record && Number.isFinite(record.score) && typeof record.code === 'string' && record.code.startsWith('SJ-')) {
+      setResultQrSource(makeChallengeQrImage(record).src);
+    } else { setResultQrSource('sujie/result-qr.webp'); }
+  } catch (e) { setResultQrSource('sujie/result-qr.webp'); console.warn('QR 產生失敗', e); }
 }

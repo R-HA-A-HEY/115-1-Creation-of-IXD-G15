@@ -1062,3 +1062,334 @@ main{display:contents;}
 #faq .faq-answer p{margin:0 0 12px;}#faq .faq-answer p:last-child{margin:0;}
 #faq .faq-hint{margin:0;text-align:center;color:#666;font-size:12px;flex:none;}
 @media(max-width:390px){#faq.faq.active{height:calc(100dvh - 78px);}}
+
+/* Homepage only: move tissue 2 up 5px; four responsive pixel decorations. */
+#home .hero-area > img.tissue.t2{top:calc(5% - 42px)!important;}
+#home .hero-area > .home-pixel{position:absolute;display:block;width:28%;height:auto;max-width:none;pointer-events:none;z-index:36;object-fit:contain;}
+#home .hero-area > .pixel-1{left:54%;top:0%;transform:rotate(-75deg);width:28%;}
+#home .hero-area > .pixel-2{left:-8%;top:48%;transform:rotate(12deg);width:29%;}
+#home .hero-area > .pixel-3{left:35%;top:75%;transform:rotate(-70deg);width:29%;}
+#home .hero-area > .pixel-4{right:-5%;top:82%;transform:rotate(8deg);width:30%;}
+
+/* Nickname page only: species selector and four pixel decorations. */
+#nickname .nick-species{flex:none;min-width:0;border:0;padding:0;margin:clamp(8px,2svh,20px) 0 0;}
+#nickname .nick-species legend{padding:0;margin:0 0 5px;color:var(--teal);font-size:13px;font-weight:bold;}
+#nickname .species-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+#nickname .species-options label{position:relative;margin:0!important;cursor:pointer;}
+#nickname .species-options input{position:absolute;opacity:0;width:1px;height:1px;}
+#nickname .species-options span{display:flex;align-items:center;justify-content:center;height:clamp(23px,3.5svh,30px);background:#fafafa;color:var(--teal);border-radius:2px;box-shadow:0 2px 4px #0004;font-size:13px;}
+#nickname .species-options input:checked+span{background:#0876ba;color:white;}
+#nickname .species-options input:focus-visible+span{outline:2px solid #2048fa;outline-offset:2px;}
+#nickname .decor-new .nick-pixel{position:absolute;display:block;width:29%;height:auto;max-width:none;pointer-events:none;z-index:36;object-fit:contain;}
+#nickname .decor-new .np1{left:-9%;top:1%;transform:rotate(28deg);}
+#nickname .decor-new .np2{left:28%;top:37%;transform:rotate(-67deg);}
+#nickname .decor-new .np3{right:-8%;top:70%;transform:rotate(-43deg);}
+#nickname .decor-new .np4{left:-8%;top:94%;transform:rotate(24deg);}
+
+/* Nickname only: background color follows the existing 2150ms slide. */
+@property --nickname-transition-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #fff992;
+}
+.site:has(.nickname.active):not(.join-page-sliding),
+.site:has(.nickname.active) #nickname.active {
+  background-color: #fff992 !important;
+}
+.site.join-page-sliding #nickname.active {
+  background-color: var(--nickname-transition-color) !important;
+  animation: nickname-background-shift 2150ms linear both;
+}
+@keyframes nickname-background-shift {
+  from { --nickname-transition-color: #fff45b; }
+  to { --nickname-transition-color: #fff992; }
+}
+.nickname.active .decor.decor-new .nb3 { left: calc(44% - 50px) !important; }
+.nickname.active .decor.decor-new .nb2 { top: calc(18% - 40px) !important; }
+
+/* Restored Unity canvas layout from original Git revision. */
+        #game-wrapper {
+            --max-h: calc(100dvh - 82px);                      /* 遊戲最高可以占多高：視窗高度扣掉上方狀態列與標題列(30+52px) */
+            width: min(100%, calc(var(--max-h) * 961 / 1656)); /* 寬度：不超過視窗，也不超過高度換算出的寬度 */
+            aspect-ratio: 961 / 1656;                          /* 固定寬高比，高度會自動算出來 */
+            margin: 0 auto;                                    /* 水平置中 */
+            position: relative;
+        }
+        #loading-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 12px; text-align: center; color: #2048fa; font-size: 14px; pointer-events: none; }
+        #unity-canvas { width: 100%; height: 100%; display: block; }
+
+        /* 全螢幕時：維持比例並置中，不要被拉伸 */
+        #game-wrapper:fullscreen { display: flex; justify-content: center; align-items: center; background: #000; }
+        #game-wrapper:fullscreen #unity-canvas { width: auto; height: 100%; aspect-ratio: 961 / 1656; }
+
+#thread .game-board #game-wrapper{--max-h:100%;height:100%;width:auto;max-width:100%;aspect-ratio:961 / 1656;}
+#thread .game-board #unity-canvas{object-fit:contain;}
+
+/* Shared home footer / nickname color, existing slide duration unchanged. */
+@property --sujie-shared-transition-color { syntax: '<color>'; inherits: true; initial-value: #fff45b; }
+.site.join-page-sliding:has(#home.active):has(#nickname.active) { animation: sujie-shared-color-shift 2150ms linear both; }
+.site.join-page-sliding:has(#home.active):has(#nickname.active) #home .home-footer,
+.site.join-page-sliding:has(#home.active):has(#nickname.active) #nickname.active { background-color: var(--sujie-shared-transition-color) !important; }
+.site.join-page-sliding:has(#home.active):has(#nickname.active) #nickname.active { animation: none; }
+@keyframes sujie-shared-color-shift { from { --sujie-shared-transition-color: #fff45b; } to { --sujie-shared-transition-color: #fff992; } }
+#nickname .decor-new .np2 { transform: none; }
+
+/* Nickname decoration adjustments only. */
+#nickname .decor-new .np2 { transform: scale(1.3); }
+#nickname .decor-new .np1 { left: calc(max(calc(-9% + 10px), 3%) - 40px); top: max(1%, 24px); z-index: 36; }
+.nickname.active .decor.decor-new .nb2 { top: calc(18% - 100px) !important; }
+
+/* Nickname upper-left tissue: move together with pixel decoration. */
+.nickname.active .decor.decor-new .nb1 { left: calc(2% - 90px) !important; }
+
+/* Nickname center tissue and pixel position only. */
+.nickname.active .decor.decor-new .nb3 { left: calc(44% - 35px) !important; top: calc(50% - 70px) !important; }
+#nickname .decor-new .np2 { top: calc(37% + 5px); }
+
+/* Game page only: pale yellow and three responsive pixel decorations. */
+.site:has(#thread.active):not(.join-page-sliding),
+.site.game-page-settled:has(#thread.active),
+#thread.thread.active,
+.site.game-page-settled #thread.thread.active,
+.site.game-page-sliding #thread.thread.active {
+  background-color: #fff992 !important;
+}
+#thread .game-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("sujie/SU.webp"), url("sujie/SU.webp"), url("sujie/SU1.webp");
+  background-repeat: no-repeat;
+  background-size: 39% auto, 39% auto, 40% auto;
+  background-position: calc(101% - 60px) -3%, -30% 66%, 115% 100%;
+}
+
+/* Ranking only: wave background and individual score pills. Ad layout unchanged. */
+.site:has(#ranking.active) { background: #fff992 url("sujie/ranking-wave.webp") center top / 100% auto repeat-y !important; }
+#ranking.ranking.active { background: transparent !important; }
+#ranking.ranking.active #rankBox {
+  border: 0 !important; border-radius: 0 !important; background: transparent !important;
+  padding: 8px 4px !important;
+}
+#ranking.ranking.active .rank-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border: 2px solid #168ab2; border-radius: 999px;
+  background: #fff; color: #0876ac; box-shadow: 2px 3px 4px #0004;
+  padding: clamp(5px, 1.1dvh, 10px) 14px; margin: 0 0 clamp(5px, 1dvh, 9px);
+  font-size: clamp(12px, 3.8vw, 16px); line-height: 1.2;
+}
+#ranking.ranking.active .rank-item:first-child { background: #f8d75e; }
+#ranking.ranking.active .rank-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ranking.ranking.active .rank-item b { flex-shrink: 0; font-weight: 600; }
+
+/* Requested game decoration and ranking typography refinements. */
+#ranking.ranking.active h2 { font-size: clamp(30px, 9vw, 36px) !important; }
+#ranking.ranking.active .rank-item { font-size: clamp(14px, 4.1vw, 17px) !important; margin-bottom: calc(clamp(5px, 1dvh, 9px) + 10px); }
+#ranking.ranking.active .rank-item:last-child { margin-bottom: 0; }
+.site > .header .hamburger i { background-color: #2c9db8 !important; }
+
+/* Result page only: wave background and proportional enlarged product. */
+.site:has(#result.active) { background: #fff992 url("sujie/ranking-wave.webp") center top / 100% auto repeat-y !important; }
+#result.result.active { background: transparent !important; padding-inline: 3% !important; }
+#result .result-pack {
+  flex: 1 1 auto !important; min-height: 0 !important;
+  width: 100% !important; max-width: 390px !important;
+  aspect-ratio: auto !important; container-type: size;
+}
+#result .result-pack>img {
+  width: min(253cqw, 113.78cqh) !important;
+  height: auto !important; left: 50% !important; top: 50% !important;
+  transform: translate(-48.14%, -50.48%) !important;
+}
+#result .result-copy {
+  left: calc(50% - min(26.1cqw, 11.74cqh) + min(4.7cqw, 2.12cqh)) !important;
+  top: calc(50% - min(46.76cqw, 21.03cqh)) !important;
+  width: min(52.2cqw, 23.48cqh) !important;
+  height: min(98.67cqw, 44.37cqh) !important;
+}
+
+/* Result only: width-driven package, bottom anchored; allow top overflow. */
+#result .result-pack {
+  overflow: visible !important;
+  --pack-center-y: calc(100% - 111.18cqw - 10px);
+}
+#result .result-pack>img {
+  width: 253cqw !important;
+  top: var(--pack-center-y) !important;
+}
+#result .result-copy {
+  left: calc(50% - 26.1cqw + 4.7cqw) !important;
+  top: calc(var(--pack-center-y) - 46.76cqw) !important;
+  width: 52.2cqw !important;
+  height: 98.67cqw !important;
+}
+#result .result-actions { position: relative; z-index: 2; }
+
+/* Result label only: scale text and QR with package width. */
+#result .result-copy { font-size: 3.5cqw !important; gap: .65cqw !important; line-height: 1.18 !important; }
+#result .result-copy strong { font-size: 6.4cqw !important; }
+#result .result-copy .qr { width: 23cqw !important; height: 23cqw !important; margin: 1cqw auto 0 !important; font-size: 6cqw !important; }
+
+/* Result label only: align the content group to the white label. */
+#result .result-copy {
+  left: calc(50% - 26.1cqw + 9.1cqw) !important;
+  top: calc(var(--pack-center-y) - 46.76cqw + 4.5cqw) !important;
+}
+
+/* Exchange: arch silhouette, wave backdrop, decorative bottom only. */
+.site:has(#exchange.active) { background: #fff992 url("sujie/ranking-wave.webp") center top / 100% auto repeat-y !important; }
+#exchange.exchange.active { position:relative; isolation:isolate; background:transparent!important; padding-bottom:0!important; padding-inline:4%!important; }
+#exchange.exchange.active::before { content:""; position:absolute; inset:0 4% 0; border-radius:50% 50% 0 0 / 24% 24% 0 0; background:#fff16a; z-index:-1; pointer-events:none; }
+#exchange.exchange.active::after { content:""; position:absolute; inset:0 4% 0; z-index:-1; pointer-events:none; background-image:url("sujie/暱稱紙球1.png"),url("sujie/暱稱紙球2.png"),url("sujie/暱稱紙球3.png"),url("sujie/SU.webp"),url("sujie/SU1.webp"),url("sujie/SU.webp"); background-repeat:no-repeat; background-size:36% auto,42% auto,38% auto,32% auto,32% auto,32% auto; background-position:12% 76%,94% 91%,0% 115%,0% 78%,105% 98%,18% 114%; }
+#exchange.exchange.active h2 { padding-top:clamp(12px,4dvh,40px); }
+#exchange.exchange.active .exchange-card { background:transparent!important; border:0!important; border-radius:0!important; margin-inline:3%; padding-bottom:clamp(40px,12dvh,100px)!important; }
+#result .result-copy .qr { background:#fff!important; padding:0!important; }
+#result .result-copy .qr svg { display:block; width:100%; height:100%; }
+
+/* Exchange: use the same dry tissue asset as the Unity game, 1.5x size. */
+#exchange.exchange.active::after {
+  background-image:url("sujie/紙球.png"),url("sujie/紙球.png"),url("sujie/紙球.png"),url("sujie/SU.webp"),url("sujie/SU1.webp"),url("sujie/SU.webp");
+  background-size:54% auto,63% auto,57% auto,32% auto,32% auto,32% auto;
+}
+#result .result-copy .qr img, #exchange #exchangeQrImage img { display:block; width:100%; height:100%; object-fit:contain; aspect-ratio:1; }
+
+/* Exchange: independent dry tissue decorations, behind text. */
+#exchange.exchange.active::after { background-image:url("sujie/紙球.png"),url("sujie/SU.webp"),url("sujie/SU1.webp"),url("sujie/SU.webp"); background-size:57% auto,32% auto,32% auto,32% auto; background-position:0% 115%,0% 78%,105% 98%,18% 114%; }
+#exchange .exchange-tissue-pair { position:absolute; inset:0 4% 0; pointer-events:none; z-index:-1; }
+#exchange .exchange-tissue-pair img { position:absolute; height:auto; max-width:none; margin:0; }
+#exchange .exchange-tissue-left { width:43.2%; left:calc(5.52% + 5.4%); top:calc(76% + 10px); transform:translateY(-76%) rotate(35deg); }
+#exchange .exchange-tissue-right { width:63%; left:calc(34.78% + 10px); top:calc(91% + 10px); transform:translateY(-91%) rotate(-35deg); }
+#result #qr img { width:100%; height:100%; display:block; object-fit:contain; }
+
+/* Exchange: restore both upper tissues as independent background layers. */
+#exchange .exchange-tissue-pair { display:none !important; }
+#exchange.exchange.active::after {
+ background-image:url("sujie/紙球.png"),url("sujie/紙球.png"),url("sujie/紙球.png"),url("sujie/SU.webp"),url("sujie/SU1.webp"),url("sujie/SU.webp");
+ background-size:35% auto,45% auto,57% auto,32% auto,32% auto,32% auto;
+ background-position:13% 83%,92% 94%,0% 115%,0% 78%,105% 98%,18% 114%;
+}
+#result #qr { font-size:0 !important; color:transparent !important; background:#fff url("sujie/result-qr.webp") center / contain no-repeat !important; }
+#result #qr img { display:block !important; width:100% !important; height:100% !important; object-fit:contain !important; }
+
+/* Exchange only: restore full QR image and rotate the right tissue in place. */
+#exchange.exchange.active .exchange-card #exchangeQrImage img {
+  width:100%!important; max-width:100%!important; height:100%!important; max-height:none!important;
+  margin:0!important; display:block!important; object-fit:contain!important;
+}
+#exchange.exchange.active::after {
+  background-image:url("sujie/紙球.png"),none,url("sujie/紙球.png"),url("sujie/SU.webp"),url("sujie/SU1.webp"),url("sujie/SU.webp");
+}
+#exchange .exchange-tissue-pair { display:block!important; }
+#exchange .exchange-tissue-left { display:none!important; }
+#exchange .exchange-tissue-right {
+  width:45%; left:50.6%; top:94%; transform:translateY(-94%) rotate(-45deg); transform-origin:center;
+}
+
+/* FAQ only: exchange-inspired arch and existing decorative assets. */
+.site:has(#faq.active) { background:#fff992 url("sujie/ranking-wave.webp") center top / 100% auto repeat-y !important; }
+#faq.faq.active { position:relative; isolation:isolate; background:transparent!important; padding:clamp(40px,9dvh,70px) 14% 0; gap:14px; }
+#faq.faq.active::before { content:""; position:absolute; inset:0 4% 0; border-radius:50% 50% 0 0 / 24% 24% 0 0; background:#fff16a; z-index:-2; pointer-events:none; }
+#faq .faq-decor { position:absolute; inset:0 4% 0; z-index:-1; pointer-events:none; background-image:url("sujie/紙球.png"),url("sujie/紙球.png"),url("sujie/SU.webp"),url("sujie/SU1.webp"),url("sujie/SU.webp"); background-repeat:no-repeat; background-size:35% auto,57% auto,32% auto,32% auto,32% auto; background-position:13% 83%,0% 115%,0% 78%,105% 98%,18% 114%; }
+#faq .faq-decor img { position:absolute; width:45%; left:50.6%; top:94%; transform:translateY(-94%) rotate(-45deg); height:auto; }
+#faq h1 { color:#bb282e; margin-bottom:14px; }
+#faq .faq-list { flex:0 1 auto; max-height:53%; padding:4px 5px 7px; }
+#faq details { border:2px solid #168ab2; border-radius:9px; background:#fff; box-shadow:2px 3px 5px #0005; }
+#faq summary { background:#f8d75e; padding:9px 8px; font-size:clamp(12px,3.5vw,15px); justify-content:flex-start; gap:6px; }
+#faq summary::after { margin-left:auto; }
+#faq summary .faq-num { background:white; border-radius:50%; width:25px; height:25px; display:grid; place-items:center; flex:none; font-size:12px; }
+#faq .faq-answer { background:#fff; border-top:1px solid #168ab2; }
+
+/* FAQ: natural expansion, no nested scrolling or clipped answers. */
+.site:has(#faq.active) { height:auto!important; min-height:100dvh!important; max-height:none!important; }
+.site:has(#faq.active) > main { display:block!important; height:auto!important; max-height:none!important; overflow:visible!important; }
+#faq.faq.active { height:auto!important; max-height:none!important; min-height:calc(100dvh - 82px)!important; padding-bottom:clamp(180px,30dvh,250px)!important; }
+#faq .faq-list { flex:none!important; height:auto!important; max-height:none!important; overflow:visible!important; }
+#faq .faq-answer { height:auto!important; max-height:none!important; overflow:visible!important; }
+#faq .faq-decor { top:auto; height:clamp(180px,30dvh,250px); }
+#faq.faq.active::before { border-radius:50% 50% 0 0 / 150px 150px 0 0; }
+/* Keep all six navigation entries visible on ordinary mobile screens. */
+.site > .menu { gap:clamp(12px,3dvh,32px)!important; overflow-y:auto!important; }
+.site > .menu > button:not(.close-menu) { flex-shrink:0; }
+.site > .menu > #discountBtn { display:block!important; visibility:visible!important; }
+.site > .menu img { flex-shrink:0; }
+
+/* FAQ only: anchor decorations to the initial viewport, not expanding content. */
+#faq.faq.active .faq-decor {
+  top: max(0px, calc(100dvh - 82px - clamp(180px,30dvh,250px)));
+  bottom: auto;
+  background-image: url("sujie/紙球.png"),url("sujie/紙球.png"),none,url("sujie/SU1.webp"),url("sujie/SU.webp");
+}
+#faq.faq.active:has(details[open]) { padding-bottom: 20px!important; }
+
+
+/* FAQ: move lower-left tissue only, preserving all pixel decorations. */
+#faq.faq.active .faq-decor {
+  background-position:13% 83%, calc(0% - 30px) calc(115% + 20px), 0% 78%, 105% 98%, 18% 114%;
+}
+/* Exchange: equal square image frames, completed records only. */
+#exchange.exchange.active .exchange-product-row.has-record > img,
+#exchange.exchange.active .exchange-product-row.has-record > .exchange-qr-box {
+  flex:0 0 min(43%,150px)!important;
+  width:min(43%,150px)!important;
+  max-width:min(43%,150px)!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  background:#fff;
+  border-radius:0;
+  object-fit:contain!important;
+}
+#exchange.exchange.active .exchange-product-row.has-record > .exchange-qr-box #exchangeQrImage {
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1 / 1!important;
+}
+
+/* FAQ only: solid yellow bottom edge and tissue position adjustments. */
+#faq.faq.active::before { background:#fff16a; }
+#faq.faq.active { background:transparent!important; }
+#faq.faq.active .faq-decor { background-position:13% 83%, calc(0% - 50px) calc(115% + 20px), 0% 78%, 105% 98%, 18% 114%; }
+#faq.faq.active .faq-decor img { top:calc(94% - 20px); }
+
+/* FAQ only: match exchange viewport height and arch bottom; rotate left tissue independently. */
+@media(max-width:390px){
+  #faq.faq.active { min-height:calc(100dvh - 78px)!important; }
+  #faq.faq.active .faq-decor { top:max(0px,calc(100dvh - 78px - clamp(180px,30dvh,250px))); }
+}
+#faq.faq.active .faq-decor {
+  background-image:url("sujie/紙球.png"),none,none,url("sujie/SU1.webp"),url("sujie/SU.webp");
+}
+#faq.faq.active .faq-decor::after {
+  content:""; position:absolute; pointer-events:none;
+  width:57%; aspect-ratio:1481 / 1282;
+  left:-50px; top:calc(115% + 20px);
+  background:url("sujie/紙球.png") center / contain no-repeat;
+  transform:translateY(-115%) rotate(45deg); transform-origin:center;
+}
+
+/* FAQ only: retain the leftmost tissue and clip decorations to the arch interior. */
+#faq.faq.active .faq-decor {
+  overflow:hidden!important;
+  background-image:none,none,none,url("sujie/SU1.webp"),url("sujie/SU.webp");
+}
+
+/* FAQ only: compact expanded layout; keep decorations anchored. */
+#faq.faq.active:has(details[open]) {
+  padding-bottom:12px!important;
+  gap:14px;
+}
+#faq.faq.active:has(details[open]) .faq-list { gap:7px; padding-top:2px; padding-bottom:3px; }
+#faq.faq.active:has(details[open]) summary { padding-block:6px; }
+#faq.faq.active:has(details[open]) .faq-answer { padding:8px 10px; font-size:13px; line-height:1.45; }
+#faq.faq.active:has(details[open]) .faq-answer p { margin-bottom:7px; }
+#faq.faq.active:has(details[open]) .faq-answer p:last-child { margin-bottom:0; }
+#faq.faq.active .faq-list { overflow:visible!important; overscroll-behavior:auto; }
+
+/* FAQ: preserve title and question-list origin in both states. */
+#faq.faq.active { justify-content:flex-start!important; overflow-anchor:none; }
+#faq.faq.active:has(details[open]) .faq-list { padding-top:4px; }
