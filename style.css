@@ -1393,3 +1393,24 @@ main{display:contents;}
 /* FAQ: preserve title and question-list origin in both states. */
 #faq.faq.active { justify-content:flex-start!important; overflow-anchor:none; }
 #faq.faq.active:has(details[open]) .faq-list { padding-top:4px; }
+
+/* Result only: scale the package and its label together on short viewports. */
+#result .result-pack {
+  --result-unit: min(1cqw, 0.645cqh);
+  --pack-center-y: calc(100% - 111.18 * var(--result-unit) - 10px);
+}
+#result .result-pack>img { width:calc(253 * var(--result-unit)) !important; }
+#result .result-copy {
+  left:calc(50% - 17 * var(--result-unit)) !important;
+  top:calc(var(--pack-center-y) - 42.26 * var(--result-unit)) !important;
+  width:calc(52.2 * var(--result-unit)) !important;
+  height:calc(98.67 * var(--result-unit)) !important;
+  font-size:calc(3.5 * var(--result-unit)) !important;
+  gap:calc(.65 * var(--result-unit)) !important;
+}
+#result .result-copy strong {font-size:calc(6.4 * var(--result-unit)) !important;}
+#result .result-copy .qr {
+  width:calc(23 * var(--result-unit)) !important;
+  height:calc(23 * var(--result-unit)) !important;
+  margin:calc(var(--result-unit)) auto 0 !important;
+}
