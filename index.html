@@ -692,7 +692,7 @@
             transform: translateY(-115%) rotate(-35deg);
         }
     </style>
-    <script type="module">
+    <!-- <script type="module">
         const client = window.supabase.createClient('https://vhehfoulccctdbotnqvs.supabase.co', 'sb_publishable_ZN-9HnLd__3S-ATQt0lwEQ_ejia2SUd');
         const code = document.querySelector('.discount-code'), count = document.getElementById('discountCount');
         let busy = false, lastCopy = 0, writing = false;
@@ -707,7 +707,7 @@
         async function allRanks() { const g = ++generation; let rows = []; for (let offset = 0; ; offset += 500) { const { data, error } = await client.from('leaderboard').select('player_name,score').order('score', { ascending: false }).order('player_name', { ascending: true }).range(offset, offset + 499); if (error) return; rows.push(...data); if (data.length < 500) break; } if (g !== generation || !rank.classList.contains('active') || !rows.length) return; const frag = document.createDocumentFragment(); rows.forEach((r, i) => { const row = document.createElement('div'), name = document.createElement('span'), score = document.createElement('b'); row.className = 'rank-item'; name.textContent = `${i + 1}. ${r.player_name}`; score.textContent = `${Math.floor(r.score)}分`; row.append(name, score); frag.append(row); }); box.replaceChildren(frag); }
         // Wait for the existing five-row renderer to finish before replacing its output.
         let lastActive = false; new MutationObserver(() => { const active = rank.classList.contains('active'); if (active && !lastActive) { const observer = new MutationObserver(() => { if (box.children.length) { observer.disconnect(); allRanks(); } }); observer.observe(box, { childList: true }); setTimeout(() => { observer.disconnect(); allRanks(); }, 1800); } lastActive = active; }).observe(rank, { attributes: true, attributeFilter: ['class'] });
-    </script>
+    </script> -->
 </body>
 
 </html>
