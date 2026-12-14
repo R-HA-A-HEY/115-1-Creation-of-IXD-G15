@@ -1,52 +1,409 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2048fa"><title>舒潔水啦｜舒潔互動挑戰</title><link rel="stylesheet" href="style.css?v=20261209-faq-fixed"><style id="layout-safety">
-/* Critical layout is inline so images cannot explode if CSS is delayed or cached. */
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;max-width:100%;overflow-x:hidden}
-body{background:#243b3d}
-.site{position:relative;width:100%;max-width:390px;margin:0 auto;min-height:100vh;background:#ffff91;overflow:hidden}
-.site img{max-width:100%;height:auto}
-.status{height:30px;background:#2048fa;color:white;text-align:center;font-size:10px;display:flex;align-items:center;justify-content:center}
-.header{height:52px;display:flex;align-items:center;justify-content:space-between;padding:4px 6%;position:relative;z-index:5}
-.logo{display:block;width:80px;height:44px;padding:0;border:0;background:transparent;flex:none}
-.logo img{display:block;width:100%;height:100%;object-fit:contain}
-.hamburger{border:0;background:none;width:40px}
-.page{display:none;position:relative;max-width:100%;overflow:hidden}
-.page.active{display:block}
-.home.active{display:flex;flex-direction:column;min-height:calc(100svh - 82px)}
-.hero-area{position:relative;flex:1;min-height:350px;width:100%}
-.hero-area .tissue,.hero-area .comment{position:absolute;height:auto;max-width:none}
-.hero-area .tissue{width:44%}.hero-area .comment{width:39%}
-.hero-title{position:absolute;z-index:2;left:8%;right:8%;top:30%;font-size:clamp(40px,13vw,64px);display:flex;justify-content:space-between;margin:0}
-.join{display:block;flex:none;width:76%;height:54px;margin:0 auto 24px}
-.nickname .decor{position:relative;height:600px;overflow:hidden}
-.nickname .dt,.nickname .dc{position:absolute;max-width:none;height:auto}
-.result-pack{position:relative;max-width:390px;width:100%;overflow:hidden}
-.result-pack>img{max-width:none}
-@media(min-width:600px){.site{width:390px}.hero-title{font-size:64px}}
-</style><style id="nickname-pixel-sway">
-@keyframes sujiePixelSway { 0%,100% {rotate:-12deg} 50% {rotate:12deg} }
-#nickname.active .decor-new .nick-pixel {animation:sujiePixelSway 2.8s ease-in-out infinite;}
-#nickname.active .decor-new .np2 {animation-duration:3.4s;animation-delay:-1.2s;animation-direction:reverse;}
-#nickname.active .decor-new .np3 {animation-duration:2.5s;animation-delay:-.8s;}
-#nickname.active .decor-new .np4 {animation-duration:3.7s;animation-delay:-2.1s;animation-direction:reverse;}
-@media(prefers-reduced-motion:reduce){#nickname.active .decor-new .nick-pixel{animation:none;}}
-</style></head><body>
-<div class="site"><div class="status"></div><header class="header"><button class="logo" data-page="home" aria-label="回首頁"><img src="sujie/舒潔總-04.png" alt="舒潔 Kleenex"></button><button class="hamburger" id="menuBtn" aria-label="開啟選單"><i></i><i></i><i></i></button></header>
-<main>
-<section class="page home active" id="home"><div class="hero-area"><img class="tissue t1" src="sujie/紙球.png" alt=""><img class="tissue t2" src="sujie/紙球.png" alt=""><img class="tissue t3" src="sujie/紙球.png" alt=""><img class="tissue t4" src="sujie/紙球.png" alt=""><img class="tissue t5" src="sujie/紙球.png" alt=""><img class="comment c1" src="sujie/舒潔總-06.png" alt="留言"><img class="comment c2" src="sujie/舒潔總-06.png" alt="留言"><img class="comment c3" src="sujie/舒潔總-06.png" alt="留言"><img class="comment c4" src="sujie/舒潔總-06.png" alt="留言"><img class="home-pixel pixel-1" src="sujie/SU.webp" alt="" aria-hidden="true"><img class="home-pixel pixel-2" src="sujie/SU.webp" alt="" aria-hidden="true"><img class="home-pixel pixel-3" src="sujie/SU.webp" alt="" aria-hidden="true"><img class="home-pixel pixel-4" src="sujie/SU.webp" alt="" aria-hidden="true"><h1 class="hero-title"><img src="sujie/標準字(2).png" alt="舒潔水啦!!"></h1><img class="top-rain-overlay" src="sujie/底(2).png" alt="" aria-hidden="true"><img class="raindrop rain1" src="sujie/雨滴1.png" alt="" aria-hidden="true"><img class="raindrop rain2" src="sujie/雨滴2.png" alt="" aria-hidden="true"><img class="raindrop rain3" src="sujie/雨滴3.png" alt="" aria-hidden="true"><img class="raindrop rain4" src="sujie/雨滴4.png" alt="" aria-hidden="true"><img class="raindrop rain5" src="sujie/雨滴1.png" alt="" aria-hidden="true"><img class="raindrop rain6" src="sujie/雨滴2.png" alt="" aria-hidden="true"><img class="raindrop rain7" src="sujie/雨滴3.png" alt="" aria-hidden="true"><img class="raindrop rain8" src="sujie/雨滴4.png" alt="" aria-hidden="true"><img class="raindrop rain9" src="sujie/雨滴1.png" alt="" aria-hidden="true"><img class="raindrop rain10" src="sujie/雨滴2.png" alt="" aria-hidden="true"><img class="raindrop rain11" src="sujie/雨滴3.png" alt="" aria-hidden="true"></div><button class="join" data-page="nickname">加入挑戰</button><footer class="home-footer" aria-label="網站資訊"><div class="footer-grid"><button type="button" id="contactBtn">聯絡我們</button><button type="button" data-footer="隨身面紙">隨身面紙</button><button type="button" data-footer="廚房紙巾">廚房紙巾</button><button type="button" data-footer="使用條款">使用條款</button><button type="button" data-footer="抽取衛生紙">抽取衛生紙</button><button type="button" data-footer="濕式面紙">濕式面紙</button><button type="button" data-footer="網站地圖">網站地圖</button><button type="button" data-footer="濕式衛生紙">濕式衛生紙</button></div></footer></section>
-<section class="page nickname" id="nickname"><h2>輸入暱稱</h2><label for="nicknameInput">暱稱 (最多10個字，將顯示至排行榜)</label><div class="nick-row"><input id="nicknameInput" maxlength="10" value="不要醬紙" placeholder="輸入暱稱"><button id="randomName">隨機</button></div><div class="nick-actions"><button data-page="home">返回首頁</button><button id="startBtn">開始遊戲</button></div><div class="decor decor-new" aria-hidden="true"><img class="nick-ball nb1" src="sujie/暱稱紙球1.png" alt=""><img class="nick-ball nb2" src="sujie/暱稱紙球2.png" alt=""><img class="nick-ball nb3" src="sujie/暱稱紙球3.png" alt=""><img class="nick-ball nb4" src="sujie/暱稱紙球4.png" alt=""><img class="nick-ball nb5" src="sujie/暱稱紙球5.png" alt=""><img class="nick-pixel np1" src="sujie/SU.webp" alt=""><img class="nick-pixel np2" src="sujie/SU1.webp" alt=""><img class="nick-pixel np3" src="sujie/SU.webp" alt=""><img class="nick-pixel np4" src="sujie/SU.webp" alt=""></div></section>
-<section class="page thread" id="thread"><div class="game-backdrop" aria-hidden="true"><img class="gb gb1" src="sujie/紙球.png" alt=""><img class="gb gb2" src="sujie/紙球.png" alt=""><img class="gb gb3" src="sujie/紙球.png" alt=""><img class="gb gb4" src="sujie/紙球.png" alt=""><img class="gb gb5" src="sujie/紙球.png" alt=""></div><div class="game-board">
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#2048fa">
+    <title>舒潔水啦｜舒潔互動挑戰</title>
+    <link rel="stylesheet" href="style.css?v=20261209-faq-fixed">
+    <style id="layout-safety">
+        /* Critical layout is inline so images cannot explode if CSS is delayed or cached. */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            max-width: 100%;
+            overflow-x: hidden
+        }
+
+        body {
+            background: #243b3d
+        }
+
+        .site {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #ffff91;
+            overflow: hidden
+        }
+
+        .site img {
+            max-width: 100%;
+            height: auto
+        }
+
+        .status {
+            height: 30px;
+            background: #2048fa;
+            color: white;
+            text-align: center;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .header {
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 6%;
+            position: relative;
+            z-index: 5
+        }
+
+        .logo {
+            display: block;
+            width: 80px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            flex: none
+        }
+
+        .logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .hamburger {
+            border: 0;
+            background: none;
+            width: 40px
+        }
+
+        .page {
+            display: none;
+            position: relative;
+            max-width: 100%;
+            overflow: hidden
+        }
+
+        .page.active {
+            display: block
+        }
+
+        .home.active {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100svh - 82px)
+        }
+
+        .hero-area {
+            position: relative;
+            flex: 1;
+            min-height: 350px;
+            width: 100%
+        }
+
+        .hero-area .tissue,
+        .hero-area .comment {
+            position: absolute;
+            height: auto;
+            max-width: none
+        }
+
+        .hero-area .tissue {
+            width: 44%
+        }
+
+        .hero-area .comment {
+            width: 39%
+        }
+
+        .hero-title {
+            position: absolute;
+            z-index: 2;
+            left: 8%;
+            right: 8%;
+            top: 30%;
+            font-size: clamp(40px, 13vw, 64px);
+            display: flex;
+            justify-content: space-between;
+            margin: 0
+        }
+
+        .join {
+            display: block;
+            flex: none;
+            width: 76%;
+            height: 54px;
+            margin: 0 auto 24px
+        }
+
+        .nickname .decor {
+            position: relative;
+            height: 600px;
+            overflow: hidden
+        }
+
+        .nickname .dt,
+        .nickname .dc {
+            position: absolute;
+            max-width: none;
+            height: auto
+        }
+
+        .result-pack {
+            position: relative;
+            max-width: 390px;
+            width: 100%;
+            overflow: hidden
+        }
+
+        .result-pack>img {
+            max-width: none
+        }
+
+        @media(min-width:600px) {
+            .site {
+                width: 390px
+            }
+
+            .hero-title {
+                font-size: 64px
+            }
+        }
+    </style>
+    <style id="nickname-pixel-sway">
+        @keyframes sujiePixelSway {
+
+            0%,
+            100% {
+                rotate: -12deg
+            }
+
+            50% {
+                rotate: 12deg
+            }
+        }
+
+        #nickname.active .decor-new .nick-pixel {
+            animation: sujiePixelSway 2.8s ease-in-out infinite;
+        }
+
+        #nickname.active .decor-new .np2 {
+            animation-duration: 3.4s;
+            animation-delay: -1.2s;
+            animation-direction: reverse;
+        }
+
+        #nickname.active .decor-new .np3 {
+            animation-duration: 2.5s;
+            animation-delay: -.8s;
+        }
+
+        #nickname.active .decor-new .np4 {
+            animation-duration: 3.7s;
+            animation-delay: -2.1s;
+            animation-direction: reverse;
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #nickname.active .decor-new .nick-pixel {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="site">
+        <div class="status"></div>
+        <header class="header"><button class="logo" data-page="home" aria-label="回首頁"><img src="sujie/舒潔總-04.png"
+                    alt="舒潔 Kleenex"></button><button class="hamburger" id="menuBtn"
+                aria-label="開啟選單"><i></i><i></i><i></i></button></header>
+        <main>
+            <section class="page home active" id="home">
+                <div class="hero-area"><img class="tissue t1" src="sujie/紙球.png" alt=""><img class="tissue t2"
+                        src="sujie/紙球.png" alt=""><img class="tissue t3" src="sujie/紙球.png" alt=""><img
+                        class="tissue t4" src="sujie/紙球.png" alt=""><img class="tissue t5" src="sujie/紙球.png"
+                        alt=""><img class="comment c1" src="sujie/舒潔總-06.png" alt="留言"><img class="comment c2"
+                        src="sujie/舒潔總-06.png" alt="留言"><img class="comment c3" src="sujie/舒潔總-06.png" alt="留言"><img
+                        class="comment c4" src="sujie/舒潔總-06.png" alt="留言"><img class="home-pixel pixel-1"
+                        src="sujie/SU.webp" alt="" aria-hidden="true"><img class="home-pixel pixel-2"
+                        src="sujie/SU.webp" alt="" aria-hidden="true"><img class="home-pixel pixel-3"
+                        src="sujie/SU.webp" alt="" aria-hidden="true"><img class="home-pixel pixel-4"
+                        src="sujie/SU.webp" alt="" aria-hidden="true">
+                    <h1 class="hero-title"><img src="sujie/標準字(2).png" alt="舒潔水啦!!"></h1><img class="top-rain-overlay"
+                        src="sujie/底(2).png" alt="" aria-hidden="true"><img class="raindrop rain1" src="sujie/雨滴1.png"
+                        alt="" aria-hidden="true"><img class="raindrop rain2" src="sujie/雨滴2.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain3" src="sujie/雨滴3.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain4" src="sujie/雨滴4.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain5" src="sujie/雨滴1.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain6" src="sujie/雨滴2.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain7" src="sujie/雨滴3.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain8" src="sujie/雨滴4.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain9" src="sujie/雨滴1.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain10" src="sujie/雨滴2.png" alt=""
+                        aria-hidden="true"><img class="raindrop rain11" src="sujie/雨滴3.png" alt="" aria-hidden="true">
+                </div><button class="join" data-page="nickname">加入挑戰</button>
+                <footer class="home-footer" aria-label="網站資訊">
+                    <div class="footer-grid"><button type="button" id="contactBtn">聯絡我們</button><button type="button"
+                            data-footer="隨身面紙">隨身面紙</button><button type="button"
+                            data-footer="廚房紙巾">廚房紙巾</button><button type="button"
+                            data-footer="使用條款">使用條款</button><button type="button"
+                            data-footer="抽取衛生紙">抽取衛生紙</button><button type="button"
+                            data-footer="濕式面紙">濕式面紙</button><button type="button"
+                            data-footer="網站地圖">網站地圖</button><button type="button" data-footer="濕式衛生紙">濕式衛生紙</button>
+                    </div>
+                </footer>
+            </section>
+            <section class="page nickname" id="nickname">
+                <h2>輸入暱稱</h2><label for="nicknameInput">暱稱 (最多10個字，將顯示至排行榜)</label>
+                <div class="nick-row"><input id="nicknameInput" maxlength="10" value="不要醬紙" placeholder="輸入暱稱"><button
+                        id="randomName">隨機</button></div>
+                <div class="nick-actions"><button data-page="home">返回首頁</button><button id="startBtn">開始遊戲</button>
+                </div>
+                <div class="decor decor-new" aria-hidden="true"><img class="nick-ball nb1" src="sujie/暱稱紙球1.png"
+                        alt=""><img class="nick-ball nb2" src="sujie/暱稱紙球2.png" alt=""><img class="nick-ball nb3"
+                        src="sujie/暱稱紙球3.png" alt=""><img class="nick-ball nb4" src="sujie/暱稱紙球4.png" alt=""><img
+                        class="nick-ball nb5" src="sujie/暱稱紙球5.png" alt=""><img class="nick-pixel np1"
+                        src="sujie/SU.webp" alt=""><img class="nick-pixel np2" src="sujie/SU1.webp" alt=""><img
+                        class="nick-pixel np3" src="sujie/SU.webp" alt=""><img class="nick-pixel np4"
+                        src="sujie/SU.webp" alt=""></div>
+            </section>
+            <section class="page thread" id="thread">
+                <div class="game-backdrop" aria-hidden="true"><img class="gb gb1" src="sujie/紙球.png" alt=""><img
+                        class="gb gb2" src="sujie/紙球.png" alt=""><img class="gb gb3" src="sujie/紙球.png" alt=""><img
+                        class="gb gb4" src="sujie/紙球.png" alt=""><img class="gb gb5" src="sujie/紙球.png" alt=""></div>
+                <div class="game-board">
                     <!-- <div class="game-hud"><span>TIME : <span id="gameCountdown"
                                 aria-live="off">30</span><small>秒</small></span><strong><span id="gameScore">0</span><small>分</small></strong>
                     </div> -->
                     <div id="game-wrapper">
                         <canvas id="unity-canvas" tabindex="-1"></canvas>
                         <p id="loading-text"></p>
-                    </div><div class="thread-legacy" hidden><img class="thread-bg bg1" src="sujie/舒潔總-05.png" alt=""><img class="thread-bg bg2" src="sujie/舒潔總-05.png" alt=""><div class="post"><div class="profile"><span class="avatar"></span><strong>kleenex_ › 新品上市</strong></div><p>新品上市～～<br>這次主打高韌性的純水濕巾</p><img class="post-product" src="sujie/舒潔總-07.png" alt="舒潔濕式面紙"><div class="social"><button id="postLike">♡ <span id="likeCount">1234</span></button><span>▢ 1234</span></div><div class="sort"><strong>最相關 ﹀</strong><span>查看動態 ›</span></div><div id="comments"><div class="reply"><span class="avatar small"></span><div><b>aaa_yoon</b> <small>3秒前</small><p>笑死 看起來有夠難用</p><span>♡ 1234　▢ 1234</span><div class="reply nested"><span class="avatar small"></span><div><b>aaa_yoon</b> <small>3秒前</small><p>笑死 看起來有夠難用</p><span>♡ 1234　▢ 1234</span></div></div></div></div></div><div class="reply-input"><span class="avatar small"></span><input id="replyText" placeholder="新增回覆..." maxlength="120"><button id="sendReply">送出</button></div><div class="stickers"><button data-sticker="1">貼圖1</button><button data-sticker="2">貼圖2</button><button data-sticker="3">貼圖3</button></div><div class="thread-footer"><span id="replyProgress">完成 0 / 3 次回覆</span><button id="finishBtn" disabled>完成挑戰</button></div></div></div></section>
-<section class="page ranking" id="ranking"><h2>排行榜</h2><div class="rank-box" id="rankBox"><p class="empty-rank">目前尚無挑戰紀錄<br>完成挑戰後會顯示在這裡</p></div><div class="ranking-full-image"><img src="sujie/排行榜新品上市.png" alt="舒潔濕式面紙改裝新上市"></div></section>
-<section class="page exchange" id="exchange"><div class="exchange-tissue-pair" aria-hidden="true"><img class="exchange-tissue-left" src="sujie/紙球.png" alt=""><img class="exchange-tissue-right" src="sujie/紙球.png" alt=""></div><h2>兌換資訊</h2><div class="exchange-card"><div class="exchange-product-row" id="exchangeProductRow"><img src="sujie/舒潔總-07.png" alt="舒潔濕式面紙"><div class="exchange-qr-box" id="exchangeQrBox" hidden><div id="exchangeQrImage" aria-label="本機遊玩紀錄 QR Code"></div></div></div><h3>挑戰完成後如何兌換？</h3><p>請出示遊戲結束後或本頁的QRCODE<br>給工作人員做掃描</p><p class="exchange-not-played" id="exchangeNotPlayed" hidden>您尚未完成挑戰<br>趕快前往試試吧</p><button data-page="nickname">前往挑戰</button></div></section>
-<section class="page result" id="result"><div class="result-pack"><img src="sujie/舒潔總-08.png" alt="舒潔濕紙巾背面"><div class="result-copy"><b>清潔溜溜</b><span>濕紙巾立大功</span><strong id="score">1234分</strong><span>請出示QRCODE</span><span>讓工作人員掃描</span><span>領取濕紙巾一份</span><div class="qr" id="qr"><img id="resultQrImage" src="sujie/result-qr.webp" alt="兌換 QR Code"></div></div></div><div class="result-actions"><button id="saveResult">儲存圖片</button><button id="shareResult">發到Threads</button><button id="replay">再玩一次</button><button id="resultRanking" data-page="ranking">排行榜</button></div><div id="resultComments" hidden></div></section>
-<section id="faq" class="page faq"><div class="faq-decor" aria-hidden="true"><img src="sujie/紙球.png" alt=""></div><h1>常見問題</h1><div class="faq-list"><details name="sujie-faq"><summary><span class="faq-num">01</span><span>排隊 × 快閃 × 陽光</span></summary><div class="faq-answer"><p>漫長的排隊時間與炎熱的天氣，往往降低人們前往快閃店的意願。</p><p>我們希望透過網頁互動遊戲改善這些痛點，讓民眾在等待的過程中享受遊戲樂趣，並獲得濕紙巾，提升排隊時的舒適度。</p></div></details><details name="sujie-faq"><summary><span class="faq-num">02</span><span>快閃店為什麼要與我們合作？</span></summary><div class="faq-answer"><p>對快閃店而言，留住人流、創造營收是重要的營運目標。</p><p>我們透過互動遊戲與商品體驗，協助店家服務在外排隊的民眾，降低等待時的不適感，減少人流流失。</p><p>同時，我們希望與快閃店合作設立快速通關隊伍，每小時提供兩個快速入場名額，並由我們支付店家每人500元的合作費用。</p><p>若每小時有30人參與遊戲，平均每位參與者的快速通關推廣成本約為33元（尚未計入濕紙巾成本）。</p></div></details><details name="sujie-faq"><summary><span class="faq-num">03</span><span>民眾為什麼要參與遊戲？</span></summary><div class="faq-answer"><p>炎熱的天氣容易造成流汗與身體不適，使用濕紙巾擦拭汗水，有助於減少異味與黏膩感。</p><p>此外，我們每小時將結算排行榜，讓前兩名玩家獲得快速通關資格。</p><p>不僅提高民眾參與遊戲的意願，也讓原本就在排隊的民眾有機會提早入場，享受更舒適的快閃體驗。</p></div></details></div><p class="faq-hint">點擊標題即可展開或收合內容</p></section><section class="page discount" id="discount"><div class="discount-arch"><img class="discount-ball-right" src="sujie/紙球.png" alt="" aria-hidden="true"><img class="discount-ball-left" src="sujie/紙球.png" alt="" aria-hidden="true"><h2>折扣代碼</h2><div class="discount-code" tabindex="0" role="button" aria-label="複製折扣代碼 SUJIE">SUJIE</div><p class="discount-hint">點擊或長按複製代碼</p><div class="discount-count"><b>已有</b><strong id="discountCount">—</strong><b>人兌換</b></div></div></section></main><div class="menu-shade" id="menuShade"></div><nav class="menu" id="menu"><button class="close-menu" id="closeMenu" aria-label="關閉選單">×</button><button data-page="home">首頁</button><button data-page="nickname">挑戰頁面</button><button data-page="ranking">排行榜</button><button data-page="exchange">兌換資訊</button><button id="discountBtn" type="button" data-page="discount">折扣代碼</button><button id="faqBtn">常見問題</button><img src="sujie/舒潔總-04.png" alt="舒潔"></nav><div class="toast" id="toast" role="status"></div></div><script src="qr-local.js"></script>    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+                    </div>
+                    <div class="thread-legacy" hidden><img class="thread-bg bg1" src="sujie/舒潔總-05.png" alt=""><img
+                            class="thread-bg bg2" src="sujie/舒潔總-05.png" alt="">
+                        <div class="post">
+                            <div class="profile"><span class="avatar"></span><strong>kleenex_ › 新品上市</strong></div>
+                            <p>新品上市～～<br>這次主打高韌性的純水濕巾</p><img class="post-product" src="sujie/舒潔總-07.png" alt="舒潔濕式面紙">
+                            <div class="social"><button id="postLike">♡ <span id="likeCount">1234</span></button><span>▢
+                                    1234</span></div>
+                            <div class="sort"><strong>最相關 ﹀</strong><span>查看動態 ›</span></div>
+                            <div id="comments">
+                                <div class="reply"><span class="avatar small"></span>
+                                    <div><b>aaa_yoon</b> <small>3秒前</small>
+                                        <p>笑死 看起來有夠難用</p><span>♡ 1234　▢ 1234</span>
+                                        <div class="reply nested"><span class="avatar small"></span>
+                                            <div><b>aaa_yoon</b> <small>3秒前</small>
+                                                <p>笑死 看起來有夠難用</p><span>♡ 1234　▢ 1234</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reply-input"><span class="avatar small"></span><input id="replyText"
+                                    placeholder="新增回覆..." maxlength="120"><button id="sendReply">送出</button></div>
+                            <div class="stickers"><button data-sticker="1">貼圖1</button><button
+                                    data-sticker="2">貼圖2</button><button data-sticker="3">貼圖3</button></div>
+                            <div class="thread-footer"><span id="replyProgress">完成 0 / 3 次回覆</span><button
+                                    id="finishBtn" disabled>完成挑戰</button></div>
+                        </div>
+                    </div>
+            </section>
+            <section class="page ranking" id="ranking">
+                <h2>排行榜</h2>
+                <div class="rank-box" id="rankBox">
+                    <p class="empty-rank">目前尚無挑戰紀錄<br>完成挑戰後會顯示在這裡</p>
+                </div>
+                <div class="ranking-full-image"><img src="sujie/排行榜新品上市.png" alt="舒潔濕式面紙改裝新上市"></div>
+            </section>
+            <section class="page exchange" id="exchange">
+                <div class="exchange-tissue-pair" aria-hidden="true"><img class="exchange-tissue-left"
+                        src="sujie/紙球.png" alt=""><img class="exchange-tissue-right" src="sujie/紙球.png" alt=""></div>
+                <h2>兌換資訊</h2>
+                <div class="exchange-card">
+                    <div class="exchange-product-row" id="exchangeProductRow"><img src="sujie/舒潔總-07.png" alt="舒潔濕式面紙">
+                        <div class="exchange-qr-box" id="exchangeQrBox" hidden>
+                            <div id="exchangeQrImage" aria-label="本機遊玩紀錄 QR Code"></div>
+                        </div>
+                    </div>
+                    <h3>挑戰完成後如何兌換？</h3>
+                    <p>請出示遊戲結束後或本頁的QRCODE<br>給工作人員做掃描</p>
+                    <p class="exchange-not-played" id="exchangeNotPlayed" hidden>您尚未完成挑戰<br>趕快前往試試吧</p><button
+                        data-page="nickname">前往挑戰</button>
+                </div>
+            </section>
+            <section class="page result" id="result">
+                <div class="result-pack"><img src="sujie/舒潔總-08.png" alt="舒潔濕紙巾背面">
+                    <div class="result-copy"><b>清潔溜溜</b><span>濕紙巾立大功</span><strong
+                            id="score">1234分</strong><span>請出示QRCODE</span><span>讓工作人員掃描</span><span>領取濕紙巾一份</span>
+                        <div class="qr" id="qr"><img id="resultQrImage" src="sujie/result-qr.webp" alt="兌換 QR Code">
+                        </div>
+                    </div>
+                </div>
+                <div class="result-actions"><button id="saveResult">儲存圖片</button><button
+                        id="shareResult">發到Threads</button><button id="replay">再玩一次</button><button id="resultRanking"
+                        data-page="ranking">排行榜</button></div>
+                <div id="resultComments" hidden></div>
+            </section>
+            <section id="faq" class="page faq">
+                <div class="faq-decor" aria-hidden="true"><img src="sujie/紙球.png" alt=""></div>
+                <h1>常見問題</h1>
+                <div class="faq-list">
+                    <details name="sujie-faq">
+                        <summary><span class="faq-num">01</span><span>排隊 × 快閃 × 陽光</span></summary>
+                        <div class="faq-answer">
+                            <p>漫長的排隊時間與炎熱的天氣，往往降低人們前往快閃店的意願。</p>
+                            <p>我們希望透過網頁互動遊戲改善這些痛點，讓民眾在等待的過程中享受遊戲樂趣，並獲得濕紙巾，提升排隊時的舒適度。</p>
+                        </div>
+                    </details>
+                    <details name="sujie-faq">
+                        <summary><span class="faq-num">02</span><span>快閃店為什麼要與我們合作？</span></summary>
+                        <div class="faq-answer">
+                            <p>對快閃店而言，留住人流、創造營收是重要的營運目標。</p>
+                            <p>我們透過互動遊戲與商品體驗，協助店家服務在外排隊的民眾，降低等待時的不適感，減少人流流失。</p>
+                            <p>同時，我們希望與快閃店合作設立快速通關隊伍，每小時提供兩個快速入場名額，並由我們支付店家每人500元的合作費用。</p>
+                            <p>若每小時有30人參與遊戲，平均每位參與者的快速通關推廣成本約為33元（尚未計入濕紙巾成本）。</p>
+                        </div>
+                    </details>
+                    <details name="sujie-faq">
+                        <summary><span class="faq-num">03</span><span>民眾為什麼要參與遊戲？</span></summary>
+                        <div class="faq-answer">
+                            <p>炎熱的天氣容易造成流汗與身體不適，使用濕紙巾擦拭汗水，有助於減少異味與黏膩感。</p>
+                            <p>此外，我們每小時將結算排行榜，讓前兩名玩家獲得快速通關資格。</p>
+                            <p>不僅提高民眾參與遊戲的意願，也讓原本就在排隊的民眾有機會提早入場，享受更舒適的快閃體驗。</p>
+                        </div>
+                    </details>
+                </div>
+                <p class="faq-hint">點擊標題即可展開或收合內容</p>
+            </section>
+            <section class="page discount" id="discount">
+                <div class="discount-arch"><img class="discount-ball-right" src="sujie/紙球.png" alt=""
+                        aria-hidden="true"><img class="discount-ball-left" src="sujie/紙球.png" alt="" aria-hidden="true">
+                    <h2>折扣代碼</h2>
+                    <div class="discount-code" tabindex="0" role="button" aria-label="複製折扣代碼 SUJIE">SUJIE</div>
+                    <p class="discount-hint">點擊或長按複製代碼</p>
+                    <div class="discount-count"><b>已有</b><strong id="discountCount">—</strong><b>人兌換</b></div>
+                </div>
+            </section>
+        </main>
+        <div class="menu-shade" id="menuShade"></div>
+        <nav class="menu" id="menu"><button class="close-menu" id="closeMenu" aria-label="關閉選單">×</button><button
+                data-page="home">首頁</button><button data-page="nickname">挑戰頁面</button><button
+                data-page="ranking">排行榜</button><button data-page="exchange">兌換資訊</button><button id="discountBtn"
+                type="button" data-page="discount">折扣代碼</button><button id="faqBtn">常見問題</button><img
+                src="sujie/舒潔總-04.png" alt="舒潔"></nav>
+        <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script src="qr-local.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module" src="app.js?v=20261208-qr-direct-3"></script>
     <script src="Build/Built.loader.js" defer></script>
     <script>
@@ -89,115 +446,268 @@ body{background:#243b3d}
 
         if (gameSection.classList.contains("active")) startUnity();
     </script>
-<script>
-(function () {
-  const items = Array.from(document.querySelectorAll('#faq details'));
-  items.forEach(item => {
-    item.querySelector('summary').addEventListener('click', event => {
-      event.preventDefault();
-      const shouldOpen = !item.open;
-      items.forEach(other => { other.open = false; });
-      item.open = shouldOpen;
-    }, true);
-  });
-})();
-</script>
-<dialog id="contactDialog" aria-labelledby="contactTitle" style="width:min(85vw,320px);max-width:calc(100% - 32px);border:2px solid #0876ac;border-radius:16px;background:#fffde7;color:#0876ac;padding:24px;text-align:center">
-<h2 id="contactTitle" style="margin:0 0 20px;font-size:24px">聯絡我們</h2>
-<div style="display:grid;gap:16px;font-size:17px">
-<a href="https://www.instagram.com/yo_ahey/" target="_blank" rel="noopener noreferrer" style="color:inherit">@yo_ahey</a>
-<a href="https://www.instagram.com/yoon.tz_/" target="_blank" rel="noopener noreferrer" style="color:inherit">@yoon.tz_</a>
-<a href="https://www.instagram.com/cty_01_21/" target="_blank" rel="noopener noreferrer" style="color:inherit">@cty_01_21</a>
-</div><form method="dialog"><button style="margin-top:24px;border:0;border-radius:30px;background:#2048fa;color:white;padding:10px 28px">關閉</button></form></dialog>
-<script>document.getElementById('contactBtn').addEventListener('click',function(){document.getElementById('contactDialog').showModal();});</script>
-<dialog id="waterJokeDialog" aria-labelledby="waterJokeTitle" style="width:min(85vw,320px);max-width:calc(100% - 32px);border:2px solid #0876ac;border-radius:16px;background:#fffde7;color:#0876ac;padding:24px;text-align:center">
-<h2 id="waterJokeTitle" style="margin:0 0 18px;font-size:24px">水啦！冷笑話</h2>
-<p id="waterJokeText" style="white-space:pre-line;line-height:1.8;font-size:17px"></p>
-<form method="dialog"><button style="margin-top:12px;border:0;border-radius:30px;background:#2048fa;color:white;padding:10px 28px">關閉</button></form></dialog>
-<script>
-(function(){
- const jokes = {
- '隨身面紙':'水滴為什麼不敢說秘密？\n因為怕漏水。',
- '廚房紙巾':'什麼水最有禮貌？\n汽水，因為它很客氣（有氣）。',
- '使用條款':'冰塊為什麼不敢吵架？\n因為一生氣就融化了。',
- '抽取衛生紙':'哪一種水最忙？\n流水，因為它一直在趕路。',
- '濕式面紙':'為什麼濕紙巾很會安慰人？\n因為它總是幫你擦眼淚。',
- '網站地圖':'河流迷路了怎麼辦？\n順流而下，走一步算一步。',
- '濕式衛生紙':'水滴考試考不好會怎樣？\n分數一落千丈，變成瀑布。'
- };
- const dialog=document.getElementById('waterJokeDialog');
- document.querySelectorAll('#home .home-footer button[data-footer]').forEach(button=>{
- button.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();document.getElementById('waterJokeText').textContent=jokes[button.dataset.footer];if(!dialog.open)dialog.showModal();},true);
- });
-})();
-</script>
-<script>
-(function(){
- const button=document.getElementById('saveResult');
- const share=document.getElementById('shareResult');
- async function exportResult(e){
-  e.preventDefault();e.stopImmediatePropagation();
-  if(button.disabled)return;button.disabled=true; const sharing=e.currentTarget===share;
-  try {
-   const pack=document.querySelector('#result .result-pack');
-   const bounds=pack.getBoundingClientRect();
-   const c=document.createElement('canvas');const scale=Math.max(2,devicePixelRatio||1);
-   c.width=Math.round(bounds.width*scale);c.height=Math.round(bounds.height*scale);
-   const ctx=c.getContext('2d');ctx.scale(scale,scale);
-   const load=async src=>{const img=new Image();img.src=src;await img.decode();return img;};
-   ctx.fillStyle='#fff992';ctx.fillRect(0,0,bounds.width,bounds.height);
-   const wave=await load('sujie/ranking-wave.webp');
-   const site=document.querySelector('.site').getBoundingClientRect();
-   const tileH=wave.naturalHeight*site.width/wave.naturalWidth;
-   for(let y=-((bounds.top-site.top)%tileH);y<bounds.height;y+=tileH)ctx.drawImage(wave,site.left-bounds.left,y,site.width,tileH);
-   const draw=async el=>{const r=el.getBoundingClientRect();const img=await load(el.currentSrc||el.src);ctx.drawImage(img,r.left-bounds.left,r.top-bounds.top,r.width,r.height);};
-   await draw(pack.querySelector(':scope > img'));
-   if(document.fonts)await document.fonts.ready;
-   for(const el of pack.querySelectorAll('.result-copy > b,.result-copy > span,.result-copy > strong')){
-    const r=el.getBoundingClientRect(),s=getComputedStyle(el);ctx.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;ctx.fillStyle=s.color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(el.textContent.trim(),r.left-bounds.left+r.width/2,r.top-bounds.top+r.height/2);
-   }
-   const qr=pack.querySelector('#resultQrImage');const qrBox=pack.querySelector('#qr');const r=qrBox.getBoundingClientRect();ctx.fillStyle='#fff';ctx.fillRect(r.left-bounds.left,r.top-bounds.top,r.width,r.height);ctx.imageSmoothingEnabled=false;
-   if(qr&&qr.getBoundingClientRect().width>0&&getComputedStyle(qr).display!=='none')await draw(qr);else {const src=getComputedStyle(qrBox).backgroundImage.match(/url\(["']?(.*?)["']?\)/);if(!src)throw Error('QR unavailable');ctx.drawImage(await load(src[1]),r.left-bounds.left,r.top-bounds.top,r.width,r.height);}
-   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG unavailable');
-   const file=new File([blob],'舒潔水啦_挑戰成績.png',{type:'image/png'});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share(sharing?{files:[file],text:`我在舒潔水啦挑戰拿到 ${document.getElementById('score').textContent}！`}:{files:[file]});return;}catch(err){if(err.name==='AbortError')return;}}
-   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);if(sharing){alert('圖片已下載，請在 Threads 發文時附加圖片。');location.href='https://www.threads.net/intent/post?text='+encodeURIComponent(`我在舒潔水啦挑戰拿到 ${document.getElementById('score').textContent}！`);}
-  }catch(err){console.error(err);alert('圖片儲存失敗，請稍後再試。');}finally{button.disabled=false;}
- }
- button.addEventListener("click",exportResult,true);share.addEventListener("click",exportResult,true);
-})();
-</script><style>
-.site:has(#discount.active){background:#fff992 url("sujie/ranking-wave.webp") center top / 100% auto repeat-y!important}
-#discount.active{height:calc(100dvh - 78px);min-height:0!important;padding:0 4%;overflow:hidden;}
-#discount .discount-arch{position:relative;isolation:isolate;height:100%;background:#fff16a;border-radius:50% 50% 0 0 / 24% 24% 0 0;overflow:hidden;padding:clamp(20px,8dvh,65px) 10% 0;color:#0876ac;}
-#discount .discount-arch:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("sujie/紙球.png") 12% 76%/45.5% auto no-repeat,url("sujie/SU.webp") 0% 78%/32% auto no-repeat,url("sujie/SU1.webp") 105% 98%/32% auto no-repeat,url("sujie/SU.webp") 18% 114%/32% auto no-repeat;}
-#discount h2{text-align:center;font-size:clamp(24px,8vw,34px);margin:0 0 5dvh;}
-#discount .discount-code,#discountCount{display:block;text-align:center;border:1px solid #b6a847;border-radius:8px;box-shadow:1px 3px 5px #0004;padding:8px;background:#faf9ee;font-size:24px;font-weight:bold;user-select:all;cursor:pointer;}
-#discount .discount-hint{text-align:center;color:#554a17;font-size:12px;margin:5px 0 0;}
-#discount .discount-count{margin-top:7dvh;display:grid;gap:4px;}#discountCount{background:#fff992;color:#bb282e;font-size:clamp(36px,12vw,58px);cursor:default;}#discount .discount-count b:last-child{text-align:right;}
-#ranking.ranking.active{display:flex!important;flex-direction:column!important;height:calc(100dvh - 82px)!important;max-height:calc(100dvh - 82px)!important;min-height:0!important;overflow:hidden!important;}
-#ranking.ranking.active #rankBox{--rank-row:calc(clamp(14px,4.1vw,17px)*1.2 + 14px);display:flex!important;flex:0 1 auto!important;flex-direction:column;gap:4px;padding:4px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;min-height:0!important;height:calc(7 * var(--rank-row) + 32px)!important;max-height:calc(7 * var(--rank-row) + 32px)!important;margin-bottom:8px!important;}
-#ranking.ranking.active .rank-item{box-sizing:border-box;flex:0 0 var(--rank-row)!important;min-height:0!important;height:var(--rank-row)!important;padding:5px 12px!important;margin:0!important;font-size:clamp(14px,4.1vw,17px)!important;line-height:1.2!important;}
-#ranking.ranking.active .ranking-full-image{flex:1 0 24%!important;min-height:0!important;height:auto!important;}#ranking.ranking.active .ranking-full-image img{height:100%!important;width:100%!important;object-fit:contain!important;object-position:center bottom!important;}
-#discount .discount-code{-webkit-user-select:all!important;user-select:all!important;-webkit-touch-callout:default;}
+    <script>
+        (function () {
+            const items = Array.from(document.querySelectorAll('#faq details'));
+            items.forEach(item => {
+                item.querySelector('summary').addEventListener('click', event => {
+                    event.preventDefault();
+                    const shouldOpen = !item.open;
+                    items.forEach(other => { other.open = false; });
+                    item.open = shouldOpen;
+                }, true);
+            });
+        })();
+    </script>
+    <dialog id="contactDialog" aria-labelledby="contactTitle"
+        style="width:min(85vw,320px);max-width:calc(100% - 32px);border:2px solid #0876ac;border-radius:16px;background:#fffde7;color:#0876ac;padding:24px;text-align:center">
+        <h2 id="contactTitle" style="margin:0 0 20px;font-size:24px">聯絡我們</h2>
+        <div style="display:grid;gap:16px;font-size:17px">
+            <a href="https://www.instagram.com/yo_ahey/" target="_blank" rel="noopener noreferrer"
+                style="color:inherit">@yo_ahey</a>
+            <a href="https://www.instagram.com/yoon.tz_/" target="_blank" rel="noopener noreferrer"
+                style="color:inherit">@yoon.tz_</a>
+            <a href="https://www.instagram.com/cty_01_21/" target="_blank" rel="noopener noreferrer"
+                style="color:inherit">@cty_01_21</a>
+        </div>
+        <form method="dialog"><button
+                style="margin-top:24px;border:0;border-radius:30px;background:#2048fa;color:white;padding:10px 28px">關閉</button>
+        </form>
+    </dialog>
+    <script>document.getElementById('contactBtn').addEventListener('click', function () { document.getElementById('contactDialog').showModal(); });</script>
+    <dialog id="waterJokeDialog" aria-labelledby="waterJokeTitle"
+        style="width:min(85vw,320px);max-width:calc(100% - 32px);border:2px solid #0876ac;border-radius:16px;background:#fffde7;color:#0876ac;padding:24px;text-align:center">
+        <h2 id="waterJokeTitle" style="margin:0 0 18px;font-size:24px">水啦！冷笑話</h2>
+        <p id="waterJokeText" style="white-space:pre-line;line-height:1.8;font-size:17px"></p>
+        <form method="dialog"><button
+                style="margin-top:12px;border:0;border-radius:30px;background:#2048fa;color:white;padding:10px 28px">關閉</button>
+        </form>
+    </dialog>
+    <script>
+        (function () {
+            const jokes = {
+                '隨身面紙': '水滴為什麼不敢說秘密？\n因為怕漏水。',
+                '廚房紙巾': '什麼水最有禮貌？\n汽水，因為它很客氣（有氣）。',
+                '使用條款': '冰塊為什麼不敢吵架？\n因為一生氣就融化了。',
+                '抽取衛生紙': '哪一種水最忙？\n流水，因為它一直在趕路。',
+                '濕式面紙': '為什麼濕紙巾很會安慰人？\n因為它總是幫你擦眼淚。',
+                '網站地圖': '河流迷路了怎麼辦？\n順流而下，走一步算一步。',
+                '濕式衛生紙': '水滴考試考不好會怎樣？\n分數一落千丈，變成瀑布。'
+            };
+            const dialog = document.getElementById('waterJokeDialog');
+            document.querySelectorAll('#home .home-footer button[data-footer]').forEach(button => {
+                button.addEventListener('click', event => { event.preventDefault(); event.stopImmediatePropagation(); document.getElementById('waterJokeText').textContent = jokes[button.dataset.footer]; if (!dialog.open) dialog.showModal(); }, true);
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            const button = document.getElementById('saveResult');
+            const share = document.getElementById('shareResult');
+            async function exportResult(e) {
+                e.preventDefault(); e.stopImmediatePropagation();
+                if (button.disabled) return; button.disabled = true; const sharing = e.currentTarget === share;
+                try {
+                    const pack = document.querySelector('#result .result-pack');
+                    const bounds = pack.getBoundingClientRect();
+                    const c = document.createElement('canvas'); const scale = Math.max(2, devicePixelRatio || 1);
+                    c.width = Math.round(bounds.width * scale); c.height = Math.round(bounds.height * scale);
+                    const ctx = c.getContext('2d'); ctx.scale(scale, scale);
+                    const load = async src => { const img = new Image(); img.src = src; await img.decode(); return img; };
+                    ctx.fillStyle = '#fff992'; ctx.fillRect(0, 0, bounds.width, bounds.height);
+                    const wave = await load('sujie/ranking-wave.webp');
+                    const site = document.querySelector('.site').getBoundingClientRect();
+                    const tileH = wave.naturalHeight * site.width / wave.naturalWidth;
+                    for (let y = -((bounds.top - site.top) % tileH); y < bounds.height; y += tileH)ctx.drawImage(wave, site.left - bounds.left, y, site.width, tileH);
+                    const draw = async el => { const r = el.getBoundingClientRect(); const img = await load(el.currentSrc || el.src); ctx.drawImage(img, r.left - bounds.left, r.top - bounds.top, r.width, r.height); };
+                    await draw(pack.querySelector(':scope > img'));
+                    if (document.fonts) await document.fonts.ready;
+                    for (const el of pack.querySelectorAll('.result-copy > b,.result-copy > span,.result-copy > strong')) {
+                        const r = el.getBoundingClientRect(), s = getComputedStyle(el); ctx.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; ctx.fillStyle = s.color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(el.textContent.trim(), r.left - bounds.left + r.width / 2, r.top - bounds.top + r.height / 2);
+                    }
+                    const qr = pack.querySelector('#resultQrImage'); const qrBox = pack.querySelector('#qr'); const r = qrBox.getBoundingClientRect(); ctx.fillStyle = '#fff'; ctx.fillRect(r.left - bounds.left, r.top - bounds.top, r.width, r.height); ctx.imageSmoothingEnabled = false;
+                    if (qr && qr.getBoundingClientRect().width > 0 && getComputedStyle(qr).display !== 'none') await draw(qr); else { const src = getComputedStyle(qrBox).backgroundImage.match(/url\(["']?(.*?)["']?\)/); if (!src) throw Error('QR unavailable'); ctx.drawImage(await load(src[1]), r.left - bounds.left, r.top - bounds.top, r.width, r.height); }
+                    const blob = await new Promise(resolve => c.toBlob(resolve, 'image/png')); if (!blob) throw Error('PNG unavailable');
+                    const file = new File([blob], '舒潔水啦_挑戰成績.png', { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share(sharing ? { files: [file], text: `我在舒潔水啦挑戰拿到 ${document.getElementById('score').textContent}！` } : { files: [file] }); return; } catch (err) { if (err.name === 'AbortError') return; } }
+                    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); if (sharing) { alert('圖片已下載，請在 Threads 發文時附加圖片。'); location.href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(`我在舒潔水啦挑戰拿到 ${document.getElementById('score').textContent}！`); }
+                } catch (err) { console.error(err); alert('圖片儲存失敗，請稍後再試。'); } finally { button.disabled = false; }
+            }
+            button.addEventListener("click", exportResult, true); share.addEventListener("click", exportResult, true);
+        })();
+    </script>
+    <style>
+        .site:has(#discount.active) {
+            background: #fff992 url("sujie/ranking-wave.webp") center top / 100% auto repeat-y !important
+        }
 
-#discount .discount-ball-right,#discount .discount-ball-left{position:absolute;z-index:-1;pointer-events:none;height:auto;display:block;transform-origin:center;}
-#discount .discount-ball-right{width:55.9%;right:2.646%;top:91%;transform:translateY(-91%) rotate(35deg);}
-#discount .discount-ball-left{width:58.5%;left:0;top:115%;transform:translateY(-115%) rotate(-35deg);}
-</style>
-<script type="module">
-const client=window.supabase.createClient('https://vhehfoulccctdbotnqvs.supabase.co','sb_publishable_ZN-9HnLd__3S-ATQt0lwEQ_ejia2SUd');
-const code=document.querySelector('.discount-code'),count=document.getElementById('discountCount');
-let busy=false,lastCopy=0,writing=false;
-async function readCount(){try{const {data,error}=await client.rpc('sujie_discount_count');if(error)throw error;count.textContent=data;}catch(error){console.error(error);count.textContent='—';}}
-async function increment(){if(busy||Date.now()-lastCopy<700)return;busy=true;lastCopy=Date.now();try{const {data,error}=await client.rpc('sujie_discount_copy');if(error)throw error;count.textContent=data;}catch(error){console.error(error);alert('代碼已複製，但統計失敗。請確認 Supabase 已執行 discount_counter.sql。');}finally{busy=false;}}
-document.addEventListener('copy',e=>{const selection=window.getSelection();if(!document.getElementById('discount').classList.contains('active')||!selection||selection.toString().trim()!=='SUJIE'||!code.contains(selection.anchorNode))return;if(e.clipboardData){e.clipboardData.setData('text/plain','SUJIE');e.preventDefault();}if(!writing)increment();},true);
-async function copyCode(){if(writing)return;writing=true;try{await navigator.clipboard.writeText('SUJIE');await increment();}catch(e){alert('請長按選取 SUJIE 後複製');}finally{writing=false;}}
-let pressedAt=0;code.addEventListener('pointerdown',()=>{pressedAt=Date.now();});
-code.addEventListener('click',()=>{if(Date.now()-pressedAt>450||window.getSelection()?.toString())return;copyCode();});code.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();copyCode();}});
-document.getElementById('discountBtn').addEventListener('click',readCount);
-const rank=document.getElementById('ranking'),box=document.getElementById('rankBox');let generation=0;
-async function allRanks(){const g=++generation;let rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from('leaderboard').select('player_name,score').order('score',{ascending:false}).order('player_name',{ascending:true}).range(offset,offset+499);if(error)return;rows.push(...data);if(data.length<500)break;}if(g!==generation||!rank.classList.contains('active')||!rows.length)return;const frag=document.createDocumentFragment();rows.forEach((r,i)=>{const row=document.createElement('div'),name=document.createElement('span'),score=document.createElement('b');row.className='rank-item';name.textContent=`${i+1}. ${r.player_name}`;score.textContent=`${Math.floor(r.score)}分`;row.append(name,score);frag.append(row);});box.replaceChildren(frag);}
-// Wait for the existing five-row renderer to finish before replacing its output.
-let lastActive=false;new MutationObserver(()=>{const active=rank.classList.contains('active');if(active&&!lastActive){const observer=new MutationObserver(()=>{if(box.children.length){observer.disconnect();allRanks();}});observer.observe(box,{childList:true});setTimeout(()=>{observer.disconnect();allRanks();},1800);}lastActive=active;}).observe(rank,{attributes:true,attributeFilter:['class']});
-</script></body></html>
+        #discount.active {
+            height: calc(100dvh - 78px);
+            min-height: 0 !important;
+            padding: 0 4%;
+            overflow: hidden;
+        }
+
+        #discount .discount-arch {
+            position: relative;
+            isolation: isolate;
+            height: 100%;
+            background: #fff16a;
+            border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+            overflow: hidden;
+            padding: clamp(20px, 8dvh, 65px) 10% 0;
+            color: #0876ac;
+        }
+
+        #discount .discount-arch:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: url("sujie/紙球.png") 12% 76%/45.5% auto no-repeat, url("sujie/SU.webp") 0% 78%/32% auto no-repeat, url("sujie/SU1.webp") 105% 98%/32% auto no-repeat, url("sujie/SU.webp") 18% 114%/32% auto no-repeat;
+        }
+
+        #discount h2 {
+            text-align: center;
+            font-size: clamp(24px, 8vw, 34px);
+            margin: 0 0 5dvh;
+        }
+
+        #discount .discount-code,
+        #discountCount {
+            display: block;
+            text-align: center;
+            border: 1px solid #b6a847;
+            border-radius: 8px;
+            box-shadow: 1px 3px 5px #0004;
+            padding: 8px;
+            background: #faf9ee;
+            font-size: 24px;
+            font-weight: bold;
+            user-select: all;
+            cursor: pointer;
+        }
+
+        #discount .discount-hint {
+            text-align: center;
+            color: #554a17;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        #discount .discount-count {
+            margin-top: 7dvh;
+            display: grid;
+            gap: 4px;
+        }
+
+        #discountCount {
+            background: #fff992;
+            color: #bb282e;
+            font-size: clamp(36px, 12vw, 58px);
+            cursor: default;
+        }
+
+        #discount .discount-count b:last-child {
+            text-align: right;
+        }
+
+        #ranking.ranking.active {
+            display: flex !important;
+            flex-direction: column !important;
+            height: calc(100dvh - 82px) !important;
+            max-height: calc(100dvh - 82px) !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+        }
+
+        #ranking.ranking.active #rankBox {
+            --rank-row: calc(clamp(14px, 4.1vw, 17px)*1.2 + 14px);
+            display: flex !important;
+            flex: 0 1 auto !important;
+            flex-direction: column;
+            gap: 4px;
+            padding: 4px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            overscroll-behavior-y: contain;
+            min-height: 0 !important;
+            height: calc(7 * var(--rank-row) + 32px) !important;
+            max-height: calc(7 * var(--rank-row) + 32px) !important;
+            margin-bottom: 8px !important;
+        }
+
+        #ranking.ranking.active .rank-item {
+            box-sizing: border-box;
+            flex: 0 0 var(--rank-row) !important;
+            min-height: 0 !important;
+            height: var(--rank-row) !important;
+            padding: 5px 12px !important;
+            margin: 0 !important;
+            font-size: clamp(14px, 4.1vw, 17px) !important;
+            line-height: 1.2 !important;
+        }
+
+        #ranking.ranking.active .ranking-full-image {
+            flex: 1 0 24% !important;
+            min-height: 0 !important;
+            height: auto !important;
+        }
+
+        #ranking.ranking.active .ranking-full-image img {
+            height: 100% !important;
+            width: 100% !important;
+            object-fit: contain !important;
+            object-position: center bottom !important;
+        }
+
+        #discount .discount-code {
+            -webkit-user-select: all !important;
+            user-select: all !important;
+            -webkit-touch-callout: default;
+        }
+
+        #discount .discount-ball-right,
+        #discount .discount-ball-left {
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            height: auto;
+            display: block;
+            transform-origin: center;
+        }
+
+        #discount .discount-ball-right {
+            width: 55.9%;
+            right: 2.646%;
+            top: 91%;
+            transform: translateY(-91%) rotate(35deg);
+        }
+
+        #discount .discount-ball-left {
+            width: 58.5%;
+            left: 0;
+            top: 115%;
+            transform: translateY(-115%) rotate(-35deg);
+        }
+    </style>
+    <script type="module">
+        const client = window.supabase.createClient('https://vhehfoulccctdbotnqvs.supabase.co', 'sb_publishable_ZN-9HnLd__3S-ATQt0lwEQ_ejia2SUd');
+        const code = document.querySelector('.discount-code'), count = document.getElementById('discountCount');
+        let busy = false, lastCopy = 0, writing = false;
+        async function readCount() { try { const { data, error } = await client.rpc('sujie_discount_count'); if (error) throw error; count.textContent = data; } catch (error) { console.error(error); count.textContent = '—'; } }
+        async function increment() { if (busy || Date.now() - lastCopy < 700) return; busy = true; lastCopy = Date.now(); try { const { data, error } = await client.rpc('sujie_discount_copy'); if (error) throw error; count.textContent = data; } catch (error) { console.error(error); alert('代碼已複製，但統計失敗。請確認 Supabase 已執行 discount_counter.sql。'); } finally { busy = false; } }
+        document.addEventListener('copy', e => { const selection = window.getSelection(); if (!document.getElementById('discount').classList.contains('active') || !selection || selection.toString().trim() !== 'SUJIE' || !code.contains(selection.anchorNode)) return; if (e.clipboardData) { e.clipboardData.setData('text/plain', 'SUJIE'); e.preventDefault(); } if (!writing) increment(); }, true);
+        async function copyCode() { if (writing) return; writing = true; try { await navigator.clipboard.writeText('SUJIE'); await increment(); } catch (e) { alert('請長按選取 SUJIE 後複製'); } finally { writing = false; } }
+        let pressedAt = 0; code.addEventListener('pointerdown', () => { pressedAt = Date.now(); });
+        code.addEventListener('click', () => { if (Date.now() - pressedAt > 450 || window.getSelection()?.toString()) return; copyCode(); }); code.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyCode(); } });
+        document.getElementById('discountBtn').addEventListener('click', readCount);
+        const rank = document.getElementById('ranking'), box = document.getElementById('rankBox'); let generation = 0;
+        async function allRanks() { const g = ++generation; let rows = []; for (let offset = 0; ; offset += 500) { const { data, error } = await client.from('leaderboard').select('player_name,score').order('score', { ascending: false }).order('player_name', { ascending: true }).range(offset, offset + 499); if (error) return; rows.push(...data); if (data.length < 500) break; } if (g !== generation || !rank.classList.contains('active') || !rows.length) return; const frag = document.createDocumentFragment(); rows.forEach((r, i) => { const row = document.createElement('div'), name = document.createElement('span'), score = document.createElement('b'); row.className = 'rank-item'; name.textContent = `${i + 1}. ${r.player_name}`; score.textContent = `${Math.floor(r.score)}分`; row.append(name, score); frag.append(row); }); box.replaceChildren(frag); }
+        // Wait for the existing five-row renderer to finish before replacing its output.
+        let lastActive = false; new MutationObserver(() => { const active = rank.classList.contains('active'); if (active && !lastActive) { const observer = new MutationObserver(() => { if (box.children.length) { observer.disconnect(); allRanks(); } }); observer.observe(box, { childList: true }); setTimeout(() => { observer.disconnect(); allRanks(); }, 1800); } lastActive = active; }).observe(rank, { attributes: true, attributeFilter: ['class'] });
+    </script>
+</body>
+
+</html>

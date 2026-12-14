@@ -31,7 +31,6 @@ const { data, error } = await db
         return data;
     }
 }
-
 //   async function testDatabase() {
 //     await saveScore('測試玩家', 100);
 //     await loadLeaderboard();
