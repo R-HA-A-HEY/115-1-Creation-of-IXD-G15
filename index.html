@@ -223,6 +223,11 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    const startBtn = document.getElementById('startBtn');
+
+    startBtn.addEventListener('click', function () {
+        gtag('event', 'click_start_game');
+    });
     </script>
 </head>
 
