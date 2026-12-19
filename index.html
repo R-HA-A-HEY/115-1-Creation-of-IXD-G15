@@ -217,17 +217,48 @@
                 animation: none;
             }
         }
+        #nickname .profile-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        #nickname .styled-select {
+            flex: 1;
+            height: 44px;
+            padding: 0 32px 0 14px;
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+
+            -webkit-appearance: none;
+            appearance: none;
+           
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230876ac' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+        }
+
+        #nickname .styled-select:focus {
+            outline: none;
+            border-color: #0876ac;
+            box-shadow: 0 0 0 3px rgba(8, 118, 172, 0.2);
+        }
     </style>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBW86LNS"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    const startBtn = document.getElementById('startBtn');
-
-    startBtn.addEventListener('click', function () {
-        gtag('event', 'click_start_game');
-    });
     </script>
 </head>
 
