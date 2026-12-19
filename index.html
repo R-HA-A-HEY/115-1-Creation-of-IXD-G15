@@ -278,6 +278,22 @@
                 <div class="nick-row"><input id="nicknameInput" maxlength="10" value="不要醬紙" placeholder="輸入暱稱"><button
                         id="randomName">隨機</button></div>
                 <div class="nick-actions"><button data-page="home">返回首頁</button><button id="startBtn">開始遊戲</button>
+                    <div class="nick-row" style="margin-top: 8px; gap: 8px;">
+                        <select id="ageSelect">
+                            <option value="unknown">年齡（選填）</option>
+                            <option value="under_18">18 歲以下</option>
+                            <option value="18_24">18–24 歲</option>
+                            <option value="25_34">25–34 歲</option>
+                            <option value="35_plus">35 歲以上</option>
+                        </select>
+
+                        <select id="genderSelect">
+                            <option value="unknown">性別（選填）</option>
+                            <option value="female">女</option>
+                            <option value="male">男</option>
+                            <option value="other">其他／不透露</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="decor decor-new" aria-hidden="true"><img class="nick-ball nb1" src="sujie/暱稱紙球1.png"
                         alt=""><img class="nick-ball nb2" src="sujie/暱稱紙球2.png" alt=""><img class="nick-ball nb3"
@@ -787,6 +803,15 @@
                 pageEnterTime = Date.now();
             }
         });
+
+        document.getElementById('startBtn').addEventListener('click', function () {
+        const ageVal = document.getElementById('ageSelect').value;
+        const genderVal = document.getElementById('genderSelect').value;
+        sendGA('player_profile', {
+                age_group: ageVal,
+                gender: genderVal
+            });
+    });
     })();
     </script>
 </body>
