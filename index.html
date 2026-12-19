@@ -719,6 +719,76 @@
         // Wait for the existing five-row renderer to finish before replacing its output.
         let lastActive = false; new MutationObserver(() => { const active = rank.classList.contains('active'); if (active && !lastActive) { const observer = new MutationObserver(() => { if (box.children.length) { observer.disconnect(); allRanks(); } }); observer.observe(box, { childList: true }); setTimeout(() => { observer.disconnect(); allRanks(); }, 1800); } lastActive = active; }).observe(rank, { attributes: true, attributeFilter: ['class'] });
     </script> -->
+    <script>
+    (function () {
+        function sendGA(eventName, params) {
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params);
+            }
+            console.log('[GA追蹤]', eventName, params);
+        }
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+
+            const btnId = btn.id || '';
+            const btnText = btn.textContent.trim().replace(/\s+/g, ' ').slice(0, 30);
+            const btnName = btnId || btn.dataset.page || btn.dataset.footer || btn.getAttribute('aria-label') || btnText || 'unnamed_btn';
+
+            sendGA('button_click', {
+                button_id: btnId || 'none',
+                button_name: btnName,
+                button_text: btnText
+            });
+        }, true);
+
+        let currentPageId = null;
+        let pageEnterTime = Date.now();
+
+        function reportPageStay(pageId) {
+            if (!pageId) return;
+            const staySec = Math.round((Date.now() - pageEnterTime) / 1000);
+            if (staySec > 0) {
+                sendGA('page_stay_time', {
+                    page_name: pageId,
+                    stay_seconds: staySec
+                });
+            }
+        }
+
+        function checkActivePage() {
+            const activeSection = document.querySelector('section.page.active');
+            const newPageId = activeSection ? activeSection.id : null;
+
+            if (newPageId && newPageId !== currentPageId) {
+                reportPageStay(currentPageId);
+
+                currentPageId = newPageId;
+                pageEnterTime = Date.now();
+
+                sendGA('custom_page_view', {
+                    page_name: newPageId
+                });
+            }
+        }
+
+        const pageObserver = new MutationObserver(checkActivePage);
+        document.querySelectorAll('section.page').forEach(section => {
+            pageObserver.observe(section, { attributes: true, attributeFilter: ['class'] });
+        });
+
+        checkActivePage();
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') {
+                reportPageStay(currentPageId);
+            } else if (document.visibilityState === 'visible') {
+                pageEnterTime = Date.now();
+            }
+        });
+    })();
+    </script>
 </body>
 
 </html>
