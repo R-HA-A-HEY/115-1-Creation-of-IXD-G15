@@ -11,7 +11,6 @@ let nickname = '不要醬紙', replyCount = 0, selectedSticker = null, liked = f
 
 window.onUnityGameEnd = function (score) {
   completeGame(score);
-  // 這裡可以接你現有的結算流程，例如顯示結果頁、上傳排行榜
 };
 function toast(s) {
   $('toast').textContent = s;
@@ -19,7 +18,11 @@ function toast(s) {
   clearTimeout(window._toast);
   window._toast = setTimeout(() => $('toast').classList.remove('show'), 2100);
 };
+// 是否已填過問卷（localStorage 不能用時，退回用變數記住）
+let surveyDone = false;
+try { surveyDone = localStorage.getItem('sujieSurveyDone') === '1'; } catch (e) {}
 async function page(id) {
+   if (id === 'discount' && !surveyDone) id = 'survey';
   // if (id !== 'thread') stopGameTimer();
   document.querySelector('.site').classList.remove('game-page-settled');
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
@@ -443,3 +446,43 @@ function renderResultQr() {
     } else { setResultQrSource('sujie/result-qr.webp'); }
   } catch (e) { setResultQrSource('sujie/result-qr.webp'); console.warn('QR 產生失敗', e); }
 }
+
+const surveyForm = $('surveyForm');
+function syncOther() {
+  ['surveyJob', 'surveyPurpose'].forEach(name => {
+    surveyForm.elements[name + 'Other'].required = surveyForm.elements[name].value === 'other';
+  });
+}
+surveyForm.addEventListener('change', syncOther);
+surveyForm.addEventListener('focusin', e => {
+  if (e.target.type !== 'text') return;
+  e.target.parentElement.querySelector('input[type="radio"]').checked = true;
+  syncOther();
+});
+
+// 問卷送出：傳給 GTM → 記錄已填 → 前往折扣碼頁
+surveyForm.addEventListener('submit', e => {
+  e.preventDefault(); // 阻止表單重新整理網頁
+  const data = new FormData(surveyForm);
+  // 只有選「其他」時才傳自填文字
+  const otherText = name => data.get(name) === 'other' ? data.get(name + 'Other').trim() : '';
+  if (['surveyJob', 'surveyPurpose'].some(n => data.get(n) === 'other' && !otherText(n))) {
+    toast('請填寫「其他」的內容');
+    return;
+  }
+  window.dataLayer = window.dataLayer || [];
+  const payload = {
+    event: 'survey_submit',
+    survey_age: data.get('surveyAge'),
+    survey_job: data.get('surveyJob'),
+    survey_job_other: otherText('surveyJob'),
+    survey_purpose: data.get('surveyPurpose'),
+    survey_purpose_other: otherText('surveyPurpose')
+  };
+  window.dataLayer.push(payload);
+  console.log('[GA追蹤] 問卷送出內容');
+  console.table(payload);
+  surveyDone = true;
+  try { localStorage.setItem('sujieSurveyDone', '1'); } catch (err) {}
+  page('discount');
+});

@@ -260,6 +260,48 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     </script>
+    <style>
+        .site:has(#survey.active) { background: #fff992 }
+        #survey.active { min-height: calc(100dvh - 82px); padding: 96px 6% 90px; color: #1f2a37 }
+        #surveyCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none }
+        #surveyForm { position: relative; z-index: 1 }
+        #survey .q { box-shadow: 0 6px 16px #0876ac26 }
+        #survey .q { margin: 0 0 12px; padding: 18px 18px 10px; border: 1px solid #e3d98a; border-radius: 10px; background: #fff; min-width: 0 }
+        #survey .head { border-top: 10px solid #2048fa; padding-bottom: 18px; color: #0876ac }
+        #survey h2 { margin: 0 0 8px; font-size: 24px }
+        #survey p { margin: 0; font-size: 13px; line-height: 1.6; color: #4b5563 }
+        #survey legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-size: 16px; font-weight: 700 }
+        #survey legend + * { clear: both }
+        #survey legend b { color: #bb282e }
+        #survey label { display: flex; align-items: center; gap: 12px; min-height: 42px; cursor: pointer; font-size: 15px }
+        #survey input[type=radio] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #2048fa }
+        #survey .other-row { display: flex; align-items: center; gap: 4px }
+        #survey .other-row label { flex: none }
+        #survey input[type=text] { flex: 1; min-width: 0; padding: 6px 0; font-size: 16px; border: 0; border-bottom: 1px solid #bbb; border-radius: 0; background: transparent }
+        #survey input[type=text]:focus { outline: 0; border-bottom: 2px solid #2048fa }
+        #survey button { display: block; width: 100%; margin-top: 20px; padding: 13px; border: 0; border-radius: 30px; background: #2048fa; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer }
+        /* 文字 */
+        #survey { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; letter-spacing: .02em }
+        #survey h2 { color: #2048fa; font-weight: 900 }
+        #survey legend { margin-bottom: 14px; color: #12315c; font-size: 17px; line-height: 1.5 }
+        /* 選項外框：一般選項與「其他」整列 */
+        #survey .q > label, #survey .other-row { min-height: 48px; margin-bottom: 10px; padding: 0 14px; border: 1.5px solid #d5dbe6; border-radius: 10px; background: #fff; transition: border-color .15s, background-color .15s }
+        #survey .q > label:hover, #survey .other-row:hover { border-color: #7f95fb }
+        /* 被選取的選項 */
+        #survey .q > label:has(input:checked), #survey .other-row:has(input[type=radio]:checked) { border-color: #2048fa; background: #eef1ff; box-shadow: 0 0 0 1px #2048fa; font-weight: 700 }
+        /* 鍵盤操作時的提示框 */
+        #survey .q > label:has(:focus-visible), #survey .other-row:has(:focus-visible) { outline: 3px solid #ffb000; outline-offset: 2px }
+    </style>
+    <style>
+        /* 邊框改由 canvas 畫，這裡移除原本的 CSS 邊框 */
+        #survey .q { position: relative; border: 0; background: transparent }
+        #survey .q > :not(canvas) { position: relative; z-index: 1 }
+        #survey canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none }
+        #survey .head h2 { color: transparent; text-align: center }
+        #survey .head p { text-align: center }
+        #survey label, #survey .other-row { margin-bottom: 8px; padding: 0 12px }
+        #survey .other-row label { margin: 0; padding: 0 }
+    </style>
 </head>
 
 <body>
@@ -441,6 +483,41 @@
                     </details>
                 </div>
                 <p class="faq-hint">點擊標題即可展開或收合內容</p>
+            </section>
+            <section class="page survey" id="survey">
+                <form id="surveyForm">
+                    <div class="q head">
+                        <h2>填問卷領折扣碼</h2>
+                        <p>回答 3 題即可領取，作答僅用於活動統計。請勿填寫姓名、電話等個人資料。</p>
+                    </div>
+                    <fieldset class="q">
+                        <legend>您的年齡 <b>*</b></legend>
+                        <label><input type="radio" name="surveyAge" value="under_18" required><span>18 歲以下</span></label>
+                        <label><input type="radio" name="surveyAge" value="18_24" required><span>18–24 歲</span></label>
+                        <label><input type="radio" name="surveyAge" value="25_34" required><span>25–34 歲</span></label>
+                        <label><input type="radio" name="surveyAge" value="35_44" required><span>35–44 歲</span></label>
+                        <label><input type="radio" name="surveyAge" value="45_plus" required><span>45 歲以上</span></label>
+                    </fieldset>
+                    <fieldset class="q">
+                        <legend>您的職業 <b>*</b></legend>
+                        <label><input type="radio" name="surveyJob" value="student" required><span>學生</span></label>
+                        <label><input type="radio" name="surveyJob" value="office" required><span>上班族</span></label>
+                        <label><input type="radio" name="surveyJob" value="service" required><span>服務業</span></label>
+                        <label><input type="radio" name="surveyJob" value="public" required><span>軍公教</span></label>
+                        <label><input type="radio" name="surveyJob" value="freelance" required><span>自由業</span></label>
+                        <label><input type="radio" name="surveyJob" value="home_retired" required><span>家管／退休</span></label>
+                        <div class="other-row"><label><input type="radio" name="surveyJob" value="other" required><span>其他：</span></label><input type="text" name="surveyJobOther" maxlength="30" aria-label="您的職業：其他內容"></div>
+                    </fieldset>
+                    <fieldset class="q">
+                        <legend>參加活動的目的 <b>*</b></legend>
+                        <label><input type="radio" name="surveyPurpose" value="wipes" required><span>領取濕紙巾</span></label>
+                        <label><input type="radio" name="surveyPurpose" value="fast_pass" required><span>爭取快速通關</span></label>
+                        <label><input type="radio" name="surveyPurpose" value="waiting" required><span>打發排隊時間</span></label>
+                        <label><input type="radio" name="surveyPurpose" value="brand" required><span>認識舒潔新品</span></label>
+                        <div class="other-row"><label><input type="radio" name="surveyPurpose" value="other" required><span>其他：</span></label><input type="text" name="surveyPurposeOther" maxlength="30" aria-label="參加活動的目的：其他內容"></div>
+                    </fieldset>
+                    <button type="submit">送出並領取折扣碼</button>
+                </form>
             </section>
             <section class="page discount" id="discount">
                 <div class="discount-arch"><img class="discount-ball-right" src="sujie/紙球.png" alt=""
