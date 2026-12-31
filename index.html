@@ -1587,6 +1587,7 @@
       <img src="sujie/deck/logo.png" alt="舒潔">
     </nav>
     <div class="toast" id="toast" role="status"></div>
+        <p id="disclaimer">以舒潔做為舉例對象，非品牌官方活動,與舒潔品牌及其所屬公司無合作、贊助或授權關係。</p>
   </div>
 
   <!-- ==========================================
@@ -1847,7 +1848,7 @@
   <!-- 5. 中英文切換（i18n） -->
   <script id="i18n">
     (function () {
-      const dict = {
+      const dict = {"以舒潔做為舉例對象，非品牌官方活動,與舒潔品牌及其所屬公司無合作、贊助或授權關係。": "Kleenex is used only as an example. This is not an official brand event and has no partnership, sponsorship or authorization from the Kleenex brand or its owner company.", 
         "舒潔水啦｜舒潔互動挑戰": "Kleenex Splash | Interactive Challenge",
         "回首頁": "Back to home",
         "開啟選單": "Open menu",
@@ -2042,6 +2043,68 @@
       apply();
     })();
   </script>
+    <style id="disclaimer-and-game-bg">
+        /* 所有頁面左下角的聲明 */
+        #disclaimer {
+            position: fixed; z-index: 4; margin: 0; pointer-events: none;
+            left: max(0px, calc(50% - 195px)); bottom: 0; max-width: min(390px, 100%);
+            padding: 3px 8px calc(3px + env(safe-area-inset-bottom, 0px));
+            font-size: 9px; line-height: 1.4; text-align: left; color: #333; background: #ffffffd9;
+        }
+        /* 遊戲頁：與暱稱頁相同的黃色純底，移除背景裝飾 */
+        html body .site:has(#thread.active), html body .site.game-page-sliding, html body .site.game-page-settled,
+        html body .site #thread.thread.active { background: #fff992 !important; }
+        #thread .game-backdrop { display: none !important; }
+    </style>
+    <style id="disclaimer-large">
+        #disclaimer {
+            left: max(0px, calc(50% - 195px)); width: min(390px, 100%); max-width: none; bottom: 0; box-sizing: border-box;
+            font-size: 13px; line-height: 1.5; text-align: center; background: #fff; padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+        }
+        /* 遊戲頁：與暱稱頁相同的淺藍色 */
+        html body .site:has(#thread.active), html body .site.game-page-sliding, html body .site.game-page-settled,
+        html body .site #thread.thread.active { background: #eaf2fb !important; }
+        /* 滿版頁面扣掉聲明高度，讓畫面元件往上移（--fit-h 由下方程式計算） */
+        html body .site.site.site.site main #home#home.page.active, html body .site main #nickname.page.active, html body .site main #thread.page.active,
+        html body .site main #ranking.page.active, html body .site main #exchange.page.active, html body .site main #result.page.active,
+        html body .site main #discount.page.active { height: var(--fit-h) !important; min-height: 0 !important; max-height: var(--fit-h) !important; }
+        /* 可捲動的頁面與選單：底部多留空間 */
+        html body .site main :is(#faq, #official, #survey).page.active { padding-bottom: calc(var(--disc-h) + 24px) !important; }
+        html body .site .menu { padding-bottom: var(--disc-h) !important; }
+        html body .site .toast { margin-bottom: var(--disc-h); }
+        /* 首頁與成績頁：讓圖片區縮小，按鈕往上移到聲明上方 */
+        html body .site main #home.page.active, html body .site main #result.page.active { display: flex !important; flex-direction: column !important; }
+        html body .site main #home.page.active .hero-area { flex: 1 1 0 !important; height: auto !important; min-height: 0 !important; }
+        html body .site main #home.page.active .join { flex: none; margin-bottom: 14px !important; }
+        html body .site main #result.page.active .result-pack { flex: 1 1 0 !important; height: auto !important; min-height: 0 !important; }
+        html body .site main #result.page.active .result-actions { flex: none; margin: 0 0 8px !important; }
+    </style>
+    <script>
+    (function () {
+        const note = document.getElementById('disclaimer');
+        const header = document.querySelector('.site > .header');
+        function fit() {
+            const top = header.getBoundingClientRect().bottom + window.scrollY; // 頁首下緣
+            const root = document.documentElement.style;
+            root.setProperty('--disc-h', note.offsetHeight + 'px');
+            root.setProperty('--head-h', top + 'px');
+            root.setProperty('--fit-h', (window.innerHeight - top - note.offsetHeight) + 'px');
+        }
+        // 視窗大小改變、切換語言（聲明行數改變）時重新計算
+        window.addEventListener('resize', fit);
+        window.addEventListener('load', fit);
+        new ResizeObserver(fit).observe(note);
+        fit();
+    })();
+    </script>
+    <style id="slide-fix">
+        /* 首頁→暱稱的滑動中，暱稱頁是從畫面最上方算起，所以高度要加回頁首，才會和結束後一樣 */
+        html body .site.site.join-page-sliding main #nickname#nickname.page.active {
+            height: calc(var(--fit-h) + var(--head-h)) !important;
+            min-height: 0 !important;
+            max-height: none !important;
+        }
+    </style>
 </body>
 
 </html>
